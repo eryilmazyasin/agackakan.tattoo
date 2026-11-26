@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
-import { FilmBrush } from "./FilmBrush";
+import { FilmTitle } from "./FilmTitle";
 import { SectionLink } from "./SectionLink";
 
 export function TattooFilm() {
@@ -12,7 +12,8 @@ export function TattooFilm() {
 
   useEffect(() => {
     const element = video.current;
-    if (!element) return;
+    const section = element?.closest("section");
+    if (!element || !section) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
 
@@ -29,10 +30,10 @@ export function TattooFilm() {
     };
 
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= .15;
+      visible = entry.intersectionRatio >= .12;
       updatePlayback();
-    }, { threshold: .15 });
-    observer.observe(element);
+    }, { threshold: .12 });
+    observer.observe(section);
     preference.addEventListener("change", updatePlayback);
     document.addEventListener("visibilitychange", updatePlayback);
     return () => {
@@ -79,14 +80,13 @@ export function TattooFilm() {
           loop
           playsInline
           disablePictureInPicture
-          preload="metadata"
+          preload="none"
         >
           <source src="/images/hero-tattoo-film.mp4" type="video/mp4" />
         </video>
       </div>
-      <FilmBrush />
       <div className="tattoo-film-copy">
-        <h2 id="tattoo-film-title" data-reveal><span className="reveal-line"><span>Omuzdan</span></span><br /><span className="reveal-line"><span>bileğe.</span></span></h2>
+        <FilmTitle />
         <p>Ejderha, samuray, kaplan ve portreyi aynı tasarımda buluşturan bir tam kol çalışması.</p>
         <SectionLink className="text-link" href="#eserler">Eserleri keşfet</SectionLink>
         <button className="film-control" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)}>{paused ? "Otomatik oynatmayı aç" : "Otomatik oynatmayı kapat"}<span aria-hidden="true">{paused ? "▷" : "Ⅱ"}</span></button>

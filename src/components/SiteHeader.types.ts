@@ -1,3 +1,3 @@
 export interface SiteHeaderProps {
-  replayScene?: boolean;
+  localSectionLinks?: boolean;
 }

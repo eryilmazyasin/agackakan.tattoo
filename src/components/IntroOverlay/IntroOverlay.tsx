@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { PropsWithChildren } from "react";
 import { scrollToSection } from "@/components/SectionLink";
@@ -7,18 +8,21 @@ import { site } from "@/content/site";
 
 import styles from "./IntroOverlay.module.css";
 
-const replaySelector = "button[data-replay-intro]";
-
 export function IntroOverlay({ children }: PropsWithChildren) {
   const [isPlaying, setIsPlaying] = useState(true);
   const curtain = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
-  const replayButton = useRef<HTMLButtonElement>(null);
+
 
   useLayoutEffect(() => {
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const reloading = navigation?.type === "reload";
+    if (reloading) {
+      // Browsers can restore the saved offset after hydration; reset again as the curtain lifts.
+      if (window.location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
     if (!isPlaying) {
-      replayButton.current?.focus({ preventScroll: true });
-      replayButton.current = null;
       const { pathname, search, hash } = window.location;
       if (search || hash) {
         // Old links still reach their section once the intro releases focus and scrolling.
@@ -39,9 +43,14 @@ export function IntroOverlay({ children }: PropsWithChildren) {
       return;
     }
 
+    const restoration = history.scrollRestoration;
+    if (reloading) history.scrollRestoration = "manual";
     page.inert = true;
     overlay.focus({ preventScroll: true });
-    return () => { page.inert = false; };
+    return () => {
+      page.inert = false;
+      if (reloading) history.scrollRestoration = restoration;
+    };
   }, [isPlaying]);
 
   return (
@@ -69,25 +78,17 @@ export function IntroOverlay({ children }: PropsWithChildren) {
           <div className={styles.smoke} aria-hidden="true" />
           <div className={styles.scene}>
             <i className={styles.needle} aria-hidden="true" />
-            <p className={styles.signature}>{site.artist}<span aria-hidden="true">·</span>İstanbul</p>
+            <div className={styles.identity}>
+              <Image className={styles.logo} src={site.logo} alt={site.name} width={128} height={129} sizes="clamp(78px, 16vmin, 128px)" loading="eager" fetchPriority="high" />
+              <p className={styles.signature}>{site.artist}<span aria-hidden="true">·</span>İstanbul</p>
+            </div>
           </div>
           <button className={styles.skip} type="button" onClick={() => setIsPlaying(false)}>
             İntroyu Geç <span aria-hidden="true">↗</span>
           </button>
         </div>
       )}
-      <div
-        ref={content}
-        className={`prototype ${styles.content}`}
-        onClick={(event) => {
-          const target = event.target;
-          if (!(target instanceof Element)) return;
-          const button = target.closest<HTMLButtonElement>(replaySelector);
-          if (!button) return;
-          replayButton.current = button;
-          setIsPlaying(true);
-        }}
-      >
+      <div ref={content} className={`prototype ${styles.content}`}>
         {children}
       </div>
     </>

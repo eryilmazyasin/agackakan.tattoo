@@ -9,7 +9,6 @@ export function Portfolio({ artworks }: PortfolioProps) {
     <section id="eserler" className="portfolio-section" aria-labelledby="portfolio-title">
       <div className="portfolio-header">
         <div><p className="eyebrow">Portföy</p><h2 id="portfolio-title" data-reveal><span className="reveal-line"><span>Seçilmiş eserler.</span></span></h2></div>
-        <p className="tracking-reveal" data-reveal>Farklı hikâyeler, farklı kompozisyonlar.<br />Detaylarını görmek için bir esere dokun.</p>
       </div>
       <PortfolioExperience artworks={artworks} featured={
         <div className="featured-scene">

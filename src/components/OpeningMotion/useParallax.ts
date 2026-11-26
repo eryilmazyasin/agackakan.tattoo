@@ -42,7 +42,6 @@ export function useParallax(root: RefObject<HTMLElement | null>) {
           });
           positions.forEach(({ target, offset, property }) => target.style.setProperty(property, `${offset.toFixed(2)}px`));
         }
-        frame = requestAnimationFrame(update);
       }
 
       function resume() {
@@ -58,10 +57,15 @@ export function useParallax(root: RefObject<HTMLElement | null>) {
         resume();
       }, { rootMargin: "100px" });
       targets.forEach((target) => observer.observe(target));
+      // Coalesce input into one frame and leave the fallback idle between events.
+      window.addEventListener("scroll", resume, { passive: true });
+      window.addEventListener("resize", resume);
       document.addEventListener("visibilitychange", resume);
       stop = () => {
         cancelAnimationFrame(frame);
         observer.disconnect();
+        window.removeEventListener("scroll", resume);
+        window.removeEventListener("resize", resume);
         document.removeEventListener("visibilitychange", resume);
         targets.forEach((target) => target.style.removeProperty(target.dataset.parallaxAxis === "x" ? "--parallax-x" : "--parallax-y"));
       };

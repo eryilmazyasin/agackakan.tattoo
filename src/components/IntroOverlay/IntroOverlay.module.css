@@ -44,7 +44,7 @@
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template-rows: 42% auto;
+  grid-template-rows: 36% auto;
   align-content: start;
   justify-items: center;
 }
@@ -59,13 +59,26 @@
   animation: needle-open 820ms var(--ease-out) both;
 }
 
+.identity {
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.5vh, 28px);
+  animation: signature-in 440ms var(--ease-out) 460ms both;
+}
+
+.logo {
+  display: block;
+  width: clamp(78px, 16vmin, 128px);
+  height: auto;
+}
+
 .signature {
+  margin: 0;
   color: var(--text);
   font: 500 clamp(11px, 1.15vw, 17px) / 1.45 var(--film-utility);
   letter-spacing: .28em;
   text-transform: uppercase;
   white-space: nowrap;
-  animation: signature-in 440ms var(--ease-out) 460ms both;
 }
 
 .signature span {
@@ -155,8 +168,7 @@
 }
 
 @media (scripting: none) {
-  .overlay,
-  .content :global(.scene-replay) {
+  .overlay {
     display: none;
   }
 

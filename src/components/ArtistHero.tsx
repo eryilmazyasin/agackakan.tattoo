@@ -10,8 +10,8 @@ export function ArtistHero() {
   const { artist, hands } = site.images;
   return (
     <section id="acilis" className="film-grain-section" aria-label="Ağaçkakan Tattoo">
-      <div className="film-grain" aria-hidden="true" />
       <OpeningMotion variant="artist">
+        <div className="film-grain" aria-hidden="true" />
         <div className="artist-backdrop" aria-hidden="true">
           <div className="artist-calibration">
             <i /><i /><i /><i />
@@ -22,7 +22,7 @@ export function ArtistHero() {
           <Image src={artist.src} alt={artist.alt} fill preload sizes="(max-width: 767px) 100vw, 66vw" style={{ objectPosition: artist.focalPoint }} />
         </div>
         <div className="hero-burn" aria-hidden="true" />
-        <SiteHeader replayScene />
+        <SiteHeader localSectionLinks />
         <div className="artist-scene">
           <div className="artist-copy">
             <p className="eyebrow">{site.artist}</p>
@@ -46,6 +46,8 @@ export function ArtistHero() {
               </div>
             </div>
           </div>
+          <div className="hero-camera-blackout" aria-hidden="true" />
+          <i className="hero-card-brush" aria-hidden="true" />
           <figure className="hands-detail" data-detail>
             <StencilComparison />
             <figcaption><span className="hands-image"><Image src={hands.src} alt={hands.alt} fill sizes="32px" style={{ objectPosition: hands.focalPoint }} /></span>Tasarımdan uygulamaya.</figcaption>

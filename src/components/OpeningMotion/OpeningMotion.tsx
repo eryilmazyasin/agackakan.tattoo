@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useParallax } from "./useParallax";
+import { useHeroCamera } from "./useHeroCamera";
 import { useTitleBrush } from "./useTitleBrush";
 import type { OpeningMotionProps } from "./OpeningMotion.types";
 
@@ -10,6 +11,7 @@ export function OpeningMotion({ children, variant }: OpeningMotionProps) {
   // Photography stays visible from the first frame; type follows the visual hierarchy.
   useParallax(root);
   useTitleBrush(root);
+  useHeroCamera(root);
   useEffect(() => {
     const opening = root.current;
     if (!opening || variant !== "artist") return;
@@ -38,15 +40,5 @@ export function OpeningMotion({ children, variant }: OpeningMotionProps) {
     };
   }, [variant]);
 
-  function replayScene(event: React.MouseEvent<HTMLDivElement>) {
-    const target = event.target;
-    const opening = root.current;
-    if (!opening || !(target instanceof Element) || !target.closest("[data-replay-hero]")) return;
-    opening.classList.remove("scene-playing");
-    // Commit the reset before restoring the class so every effect restarts on the same frame.
-    void opening.offsetWidth;
-    opening.classList.add("scene-playing");
-  }
-
-  return <div ref={root} className={`opening opening-${variant}${variant === "artist" ? " scene-playing" : ""}`} onClick={replayScene}>{children}</div>;
+  return <div ref={root} className={`opening opening-${variant}${variant === "artist" ? " scene-playing" : ""}`}>{children}</div>;
 }

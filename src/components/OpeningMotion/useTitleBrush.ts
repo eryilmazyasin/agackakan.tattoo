@@ -10,7 +10,8 @@ export function useTitleBrush(root: RefObject<HTMLElement | null>) {
     const brush = title?.querySelector<HTMLElement>(".hero-title-brush");
     const period = title?.querySelector<HTMLElement>(".hero-period");
     if (!opening || !title || !brush || !period) return;
-    const film = opening.closest("#acilis")?.nextElementSibling;
+    const nextSection = opening.closest("#acilis")?.nextElementSibling;
+    const film = nextSection instanceof HTMLElement && nextSection.id === "film" ? nextSection : null;
 
     const letters = [...title.querySelectorAll<HTMLElement>(".hero-ink-letter")];
     const measureDots = () => {
@@ -36,21 +37,23 @@ export function useTitleBrush(root: RefObject<HTMLElement | null>) {
       title.style.setProperty("--brush-hop-second", `${thirdHit - secondHit}ms`);
 
       let periodTop = period.offsetTop;
-      let periodLeft = period.offsetLeft + period.offsetWidth / 2 + fontSize * .0125;
+      let periodCenter = period.offsetLeft + period.offsetWidth / 2 + fontSize * .0125;
       for (let ancestor = period.offsetParent; ancestor instanceof HTMLElement && ancestor !== opening; ancestor = ancestor.offsetParent) {
         periodTop += ancestor.offsetTop;
-        periodLeft += ancestor.offsetLeft;
-        periodLeft += ancestor.clientLeft;
+        periodCenter += ancestor.offsetLeft + ancestor.clientLeft;
       }
       // The final translation puts the scaled brush tip on the section seam.
       title.style.setProperty("--brush-ground", `${Math.max(0, opening.clientHeight - periodTop - fontSize * (.94 + .86 * .52))}px`);
-      if (film instanceof HTMLElement && film.id === "film") {
-        const contact = Math.max(230, innerHeight * .47, film.getBoundingClientRect().top + scrollY - innerHeight * .53);
+      if (film) {
+        const bounds = film.getBoundingClientRect();
+        const contact = Math.max(230, innerHeight * .47, bounds.top + scrollY - innerHeight * .53);
         const contactScroll = `${contact}px`;
+        // The film opens on the same scroll pixel and horizontal axis as the hero light.
+        const contactX = opening.getBoundingClientRect().left + periodCenter - bounds.left;
         title.style.setProperty("--brush-contact-scroll", contactScroll);
         film.style.setProperty("--brush-contact-scroll", contactScroll);
-        film.style.setProperty("--film-brush-x", `${periodLeft / film.clientWidth * 100}%`);
-        film.dataset.brushContact = "";
+        film.style.setProperty("--film-contact-x", `${Math.min(bounds.width, Math.max(0, contactX))}px`);
+        film.dataset.filmContact = "";
       }
       title.dataset.brushReady = "";
     };
@@ -63,11 +66,10 @@ export function useTitleBrush(root: RefObject<HTMLElement | null>) {
       observer.disconnect();
       window.removeEventListener("resize", measureDots);
       delete title.dataset.brushReady;
-      if (film instanceof HTMLElement && film.id === "film") {
-        delete film.dataset.brushContact;
-        film.style.removeProperty("--brush-contact-scroll");
-        film.style.removeProperty("--film-brush-x");
-      }
+      title.style.removeProperty("--brush-contact-scroll");
+      film?.style.removeProperty("--brush-contact-scroll");
+      film?.style.removeProperty("--film-contact-x");
+      film?.removeAttribute("data-film-contact");
     };
   }, [root]);
 }

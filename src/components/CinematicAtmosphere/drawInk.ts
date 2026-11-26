@@ -27,17 +27,20 @@ export function drawInk(canvas: HTMLCanvasElement) {
   let driftX = 0;
   let driftY = 0;
   let frame = 0;
-  let last = 0;
+  let timer = 0;
 
   function resize() {
-    canvas.width = Math.max(1, Math.round(innerWidth * .45));
-    canvas.height = Math.max(1, Math.round(innerHeight * .45));
+    const scale = Math.min(.45, 720 / Math.max(innerWidth, innerHeight));
+    const width = Math.max(1, Math.round(innerWidth * scale));
+    const height = Math.max(1, Math.round(innerHeight * scale));
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
   }
 
   function draw(now: number) {
-    frame = requestAnimationFrame(draw);
-    if (now - last < 42) return;
-    last = now;
+    // The subtle drift only needs 24 updates a second.
+    const next = now + 1000 / 24;
+    timer = window.setTimeout(() => { frame = requestAnimationFrame(draw); }, Math.max(0, next - performance.now() - 8));
     const { width, height } = canvas;
     const time = now / 1000;
     driftX += (pointerX - driftX) * .04;
@@ -60,6 +63,7 @@ export function drawInk(canvas: HTMLCanvasElement) {
   }
 
   function sync() {
+    window.clearTimeout(timer);
     cancelAnimationFrame(frame);
     if (!reduced.matches && !document.hidden) frame = requestAnimationFrame(draw);
     else context!.clearRect(0, 0, canvas.width, canvas.height);
@@ -72,6 +76,7 @@ export function drawInk(canvas: HTMLCanvasElement) {
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", sync);
   return () => {
+    window.clearTimeout(timer);
     cancelAnimationFrame(frame);
     window.removeEventListener("resize", resize);
     window.removeEventListener("pointermove", follow);
