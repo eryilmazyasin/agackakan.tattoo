@@ -403,22 +403,91 @@ button:active { transform: scale(.99); }
 
 /* Three distinct planes give the film, typography and artist room to breathe. */
 /* The standalone film keeps its original vertical composition without covering hero text. */
-.tattoo-film-section { position: relative; isolation: isolate; overflow: clip; min-height: 104dvh; display: grid; grid-template-columns: 1fr; align-items: center; padding: 100px 6vw 100px 52vw; }
-/* The oversized moving crop dissolves into the page rather than defining a player rectangle. */
-.tattoo-film-frame { position: absolute; z-index: -1; inset: 0 auto 0 0; width: 68%; pointer-events: none; mask-image: linear-gradient(90deg, #000 40%, transparent 100%); }
-.tattoo-film-frame video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; filter: grayscale(1) brightness(.72) contrast(1.08); }
-.tattoo-film-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, #151515, transparent 18%, transparent 75%, #151515), linear-gradient(90deg, rgb(21 21 21 / .1), transparent 30%, #151515); }
-.tattoo-film-copy { position: relative; max-width: 640px; }
-.tattoo-film-copy h2 { font-family: var(--font-display), 'Arial Narrow', sans-serif; font-size: clamp(80px, 8.4vw, 156px); line-height: .95; text-transform: uppercase; letter-spacing: -.025em; }
+.tattoo-film-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100dvh;
+  display: grid;
+  align-items: center;
+  padding: clamp(76px, 16svh, 160px) 8vw clamp(48px, 8svh, 104px) 59vw;
+  border-block: 1px solid #312823;
+}
+/* Earlier backdrop treatments:
+   The oversized moving crop dissolves into the page rather than defining a player rectangle.
+   Only the still photograph now fills and fades into the surrounding space.
+   The full-bleed video now provides the scene's backdrop and the brush's source pixels. */
+.tattoo-film-frame {
+  --film-monochrome: grayscale(1) brightness(.86) contrast(1.12);
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+.tattoo-film-frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(11 11 11 / .5), transparent 22%, transparent 82%, rgb(11 11 11 / .55));
+}
+.tattoo-film-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: var(--film-monochrome);
+}
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @supports (backdrop-filter: grayscale(1)) or (-webkit-backdrop-filter: grayscale(1)) {
+    .tattoo-film-frame[data-color-brush] .tattoo-film-video { filter: none; }
+    .tattoo-film-frame[data-color-brush]::before {
+      --brush-radius: clamp(150px, 22vw, 340px);
+      --brush-center: var(--color-brush-x) var(--color-brush-y);
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      -webkit-backdrop-filter: var(--film-monochrome);
+      backdrop-filter: var(--film-monochrome);
+      /* The inner half-radius shows the original pixels of the single video. */
+      mask-image: radial-gradient(circle var(--brush-radius) at var(--brush-center), transparent 50%, black 100%);
+    }
+    @supports (mask-composite: intersect) {
+      .tattoo-film-frame[data-color-brush]::before {
+        /* Restrict the bristle texture to the feathered band between the core and the edge. */
+        mask-image:
+          radial-gradient(circle var(--brush-radius) at var(--brush-center), transparent 50%, black 100%),
+          radial-gradient(circle var(--brush-radius) at var(--brush-center), transparent 54%, black 72%, transparent 94%),
+          repeating-conic-gradient(from 23deg at var(--brush-center), transparent 0deg 1.1deg, rgb(0 0 0 / .19) 1.45deg, transparent 2.1deg 4.3deg, rgb(0 0 0 / .1) 4.6deg, transparent 5deg 7deg);
+        mask-composite: add, intersect;
+      }
+    }
+  }
+}
+.tattoo-film-copy { position: relative; z-index: 2; max-width: 640px; }
+.tattoo-film-copy h2 { font-family: var(--font-display), 'Arial Narrow', sans-serif; font-size: clamp(64px, 8.4vw, 156px); line-height: .95; text-transform: uppercase; letter-spacing: -.025em; }
 .tattoo-film-copy h2 span { color: var(--muted); }
 .tattoo-film-copy p { font-size: 14px; line-height: 1.8; max-width: 310px; margin: 36px 0 20px; color: var(--muted); }
+@media (min-width: 768px) {
+  .tattoo-film-copy::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -18% -22% -17% -28%;
+    pointer-events: none;
+    background: radial-gradient(ellipse 50% 50% at center, rgb(11 11 11 / .9) 15%, rgb(11 11 11 / .74) 45%, transparent 100%);
+  }
+}
 @media (max-width: 767px) {
-  .tattoo-film-section { min-height: 105dvh; padding: 58dvh 24px 80px; align-items: start; }
-  .tattoo-film-frame { inset: 0 0 auto; width: 100%; height: 80dvh; mask-image: linear-gradient(180deg, #000 45%, transparent 100%); }
-  .tattoo-film-frame video { object-position: 50% 42%; }
-  .tattoo-film-frame::after { background: linear-gradient(180deg, #151515, transparent 15%, transparent 50%, #151515); }
-  .tattoo-film-copy h2 { font-size: clamp(68px, 19vw, 116px); }
+  .tattoo-film-section { align-items: end; padding: 52svh 24px 74px; }
+  .tattoo-film-frame::after { background: linear-gradient(180deg, rgb(11 11 11 / .58), transparent 20%, transparent 42%, rgb(11 11 11 / .88) 78%, var(--surface)); }
+  .tattoo-film-copy h2 { font-size: clamp(60px, 17.5vw, 116px); }
   .tattoo-film-copy p { font-size: 13px; margin-top: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tattoo-film-copy .film-control { display: none; }
 }
 
 /* Editorial pages share the portfolio palette while keeping long-form text readable. */

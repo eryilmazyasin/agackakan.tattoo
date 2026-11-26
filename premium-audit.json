@@ -3,7 +3,7 @@
     {
       "category": "violation",
       "file": "src/components/Portfolio/ArtworkThumbnail.tsx",
-      "line": 10,
+      "line": 11,
       "message": "Enabled literal button has no detectable action or submit behavior.",
       "remediation": "Connect the button to a real action, make it a submit button, or disable/remove it.",
       "ruleId": "affordance.actionless-button",
@@ -11,8 +11,8 @@
     },
     {
       "category": "violation",
-      "file": "src/components/Portfolio/Portfolio.tsx",
-      "line": 17,
+      "file": "src/components/SiteHeader.tsx",
+      "line": 14,
       "message": "Enabled literal button has no detectable action or submit behavior.",
       "remediation": "Connect the button to a real action, make it a submit button, or disable/remove it.",
       "ruleId": "affordance.actionless-button",

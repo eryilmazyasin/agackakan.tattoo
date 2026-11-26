@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import type { PropsWithChildren } from "react";
+import { scrollToSection } from "@/components/SectionLink";
 import { site } from "@/content/site";
 
 import styles from "./IntroOverlay.module.css";
@@ -18,6 +19,13 @@ export function IntroOverlay({ children }: PropsWithChildren) {
     if (!isPlaying) {
       replayButton.current?.focus({ preventScroll: true });
       replayButton.current = null;
+      const { pathname, search, hash } = window.location;
+      if (search || hash) {
+        // Old links still reach their section once the intro releases focus and scrolling.
+        const section = document.getElementById(hash.slice(1));
+        window.history.replaceState(window.history.state, "", pathname);
+        if (section) scrollToSection(section);
+      }
       return;
     }
 

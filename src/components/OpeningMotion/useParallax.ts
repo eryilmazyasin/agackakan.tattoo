@@ -33,13 +33,14 @@ export function useParallax(root: RefObject<HTMLElement | null>) {
           const positions = Array.from(visible, (target) => {
             const bounds = target.getBoundingClientRect();
             // Offset belongs to the individual figure, so the full photograph never gets cropped.
-            const translatedOffset = target.dataset.parallaxMode === "background" ? 0 : (parseFloat(target.style.getPropertyValue("--parallax-y")) || 0);
+            const horizontal = target.dataset.parallaxAxis === "x";
+            const translatedOffset = horizontal || target.dataset.parallaxMode === "background" ? 0 : (parseFloat(target.style.getPropertyValue("--parallax-y")) || 0);
             const progress = Math.max(-1, Math.min(1, (height / 2 - (bounds.top - translatedOffset + bounds.height / 2)) / ((height + bounds.height) / 2)));
             const direction = target.matches(".work:nth-child(2n)") ? -1 : 1;
             const depth = Number(target.dataset.parallax) * direction * (width < 768 ? 0.2 : 1);
-            return { target, offset: progress * depth };
+            return { target, offset: progress * depth, property: horizontal ? "--parallax-x" : "--parallax-y" };
           });
-          positions.forEach(({ target, offset }) => target.style.setProperty("--parallax-y", `${offset.toFixed(2)}px`));
+          positions.forEach(({ target, offset, property }) => target.style.setProperty(property, `${offset.toFixed(2)}px`));
         }
         frame = requestAnimationFrame(update);
       }
@@ -62,7 +63,7 @@ export function useParallax(root: RefObject<HTMLElement | null>) {
         cancelAnimationFrame(frame);
         observer.disconnect();
         document.removeEventListener("visibilitychange", resume);
-        targets.forEach((target) => target.style.removeProperty("--parallax-y"));
+        targets.forEach((target) => target.style.removeProperty(target.dataset.parallaxAxis === "x" ? "--parallax-x" : "--parallax-y"));
       };
     }
 
