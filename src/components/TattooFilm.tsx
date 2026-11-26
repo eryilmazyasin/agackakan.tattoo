@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { artworks } from "@/content/site";
+import { FilmBrush } from "./FilmBrush";
 import { useParallax } from "./OpeningMotion/useParallax";
 
 const photographs = artworks.filter(({ id }) => id === "tamkol" || id === "maske");
@@ -109,6 +110,7 @@ export function TattooFilm() {
             <Image src={artwork.src} alt="" fill sizes="100vw" style={{ objectPosition: artwork.detailPoint }} />
           </div>)}
         </div>
+        <FilmBrush />
       </div>
       <div className="tattoo-film-copy">
         <h2 id="tattoo-film-title" data-reveal><span className="reveal-line"><span>Omuzdan</span></span><br /><span className="reveal-line"><span>bileğe.</span></span></h2>

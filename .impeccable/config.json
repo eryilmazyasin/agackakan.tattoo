@@ -8,6 +8,15 @@
         "value": "arial",
         "createdAt": "2026-10-11T07:23:32.143Z",
         "reason": "Agent retained the documented incumbent typography: DESIGN.md specifies Arial/Helvetica for body copy and local Barlow Condensed for headings. The requested change only restores social icons and renames the appointment link."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/cinematic.css"
+        ],
+        "createdAt": "2026-11-26T10:35:27.353Z",
+        "reason": "User requested a glowing gradient brush sweep across both hero title lines; the gradient passes only while scrolling."
       }
     ]
   }

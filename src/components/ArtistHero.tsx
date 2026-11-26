@@ -21,7 +21,15 @@ export function ArtistHero() {
             <p className="eyebrow">Barış Çakmak</p>
             <div className="hero-title-frame">
               <ImpactBurst />
-              <h1 className="hero-title"><span data-title-line>Fikrinden</span><span data-title-line>tenine.</span></h1>
+              <h1 className="hero-title" aria-label="Fikrinden tenine.">
+                <i className="hero-title-brush" aria-hidden="true" />
+                <span data-title-line>
+                  <span className="hero-title-ink">F<span className="hero-ink-letter">i</span>kr<span className="hero-ink-letter">i</span>nden</span>
+                </span>
+                <span data-title-line>
+                  <span className="hero-title-ink">ten<span className="hero-ink-letter">i</span>ne</span><span className="hero-period"><span>.</span></span>
+                </span>
+              </h1>
             </div>
             <div data-support className="artist-support">
               <p>Her çizgide bir karar.<br />Sana özel tasarım, elde hayat bulur.</p>

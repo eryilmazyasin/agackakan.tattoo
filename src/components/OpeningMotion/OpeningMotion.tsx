@@ -2,12 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { useParallax } from "./useParallax";
+import { useTitleBrush } from "./useTitleBrush";
 import type { OpeningMotionProps } from "./OpeningMotion.types";
 
 export function OpeningMotion({ children, variant }: OpeningMotionProps) {
   const root = useRef<HTMLDivElement>(null);
   // Photography stays visible from the first frame; type follows the visual hierarchy.
   useParallax(root);
+  useTitleBrush(root);
   useEffect(() => {
     const opening = root.current;
     if (!opening || variant !== "artist") return;

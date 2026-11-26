@@ -195,7 +195,216 @@
   background: #100d0c;
 }
 .prototype .hero-title { font-size: clamp(88px, 12.4vw, 205px); text-wrap: nowrap; text-shadow: 0 10px 42px rgb(0 0 0 / .7); }
-.prototype .hero-title span:last-child { color: #d6c9b8; }
+.prototype .hero-title > span:last-child { color: #d6c9b8; }
+.hero-title .hero-period { position: relative; }
+.hero-title .hero-period,
+.hero-title .hero-period > span,
+.hero-title .hero-title-ink,
+.hero-title .hero-ink-letter { display: inline; }
+.hero-title-brush { display: none; }
+
+@property --hero-opening-ink-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+@property --hero-opening-ink-strength {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hero-scroll-ink-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero-title {
+    --ink-dot-top: .17em;
+    --brush-entry-delay: calc(var(--impact-at) + 160ms);
+    --brush-first-hit: calc(var(--brush-entry-delay) + var(--brush-approach));
+    --brush-second-hit: calc(var(--brush-first-hit) + var(--brush-hop-first));
+    --brush-third-hit: calc(var(--brush-second-hit) + var(--brush-hop-second));
+  }
+
+  .hero-title-brush::after,
+  .hero-period::after {
+    border-radius: 42% 58% 54% 46% / 85% 80% 20% 15%;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--rust) 60%, transparent) 28%, var(--rust) 50%, var(--ember) 77%, var(--text) 97%);
+    filter: drop-shadow(0 0 .045em var(--ember)) drop-shadow(0 0 .11em var(--rust));
+  }
+
+  .scene-playing .hero-title[data-brush-ready] .hero-title-brush {
+    --first-dot: calc(var(--dot-1-y) + var(--ink-dot-top));
+    --second-dot: calc(var(--dot-2-y) + var(--ink-dot-top));
+    --third-dot: calc(var(--dot-3-y) + var(--ink-dot-top));
+    display: block;
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 2;
+    pointer-events: none;
+    animation:
+      hero-brush-approach var(--brush-approach) linear var(--brush-entry-delay) both,
+      hero-brush-hop-first var(--brush-hop-first) linear var(--brush-first-hit) forwards,
+      hero-brush-hop-second var(--brush-hop-second) linear var(--brush-second-hit) forwards,
+      hero-brush-rest 370ms var(--ease-out) var(--brush-third-hit) forwards;
+  }
+
+  .hero-title-brush::after {
+    content: "";
+    position: absolute;
+    bottom: -.025em;
+    left: -.075em;
+    width: .15em;
+    height: .6em;
+  }
+
+  .hero-ink-letter { position: relative; }
+  .scene-playing .hero-title[data-brush-ready] .hero-ink-letter::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: var(--ink-dot-top);
+    left: 50%;
+    width: .38em;
+    height: .38em;
+    translate: -50% -50%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, var(--text), var(--ember) 27%, color-mix(in srgb, var(--rust) 40%, transparent) 50%, transparent 71%);
+    animation: hero-ink-hit 360ms var(--ease-out) calc(var(--brush-entry-delay) + var(--ink-hit-at)) both;
+  }
+
+  @supports (animation-timeline: scroll(root block)) {
+    /* Contact deposits color on each line. Scrolling picks it up as the next stroke. */
+    .scene-playing .hero-title[data-brush-ready] [data-title-line] {
+      animation:
+        hero-ink-first-hit var(--brush-hop-first) var(--ease-out) var(--brush-first-hit) forwards,
+        hero-ink-second-hit 420ms linear var(--brush-second-hit) forwards;
+    }
+    .scene-playing .hero-title[data-brush-ready] [data-title-line]:last-child {
+      animation: hero-ink-third-hit 620ms linear var(--brush-third-hit) forwards;
+    }
+    .hero-title [data-title-line] { --title-ink: var(--text); }
+    .hero-title [data-title-line]:last-child { --title-ink: #d6c9b8; }
+    .hero-title-ink {
+      --opening-ink-weight: calc(var(--hero-scroll-ink-x) * var(--hero-opening-ink-strength));
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      background:
+        linear-gradient(108deg, transparent 32%, color-mix(in srgb, var(--rust) var(--opening-ink-weight), transparent) 43%, color-mix(in srgb, var(--ember) var(--opening-ink-weight), transparent) 49%, color-mix(in srgb, #fff3d3 var(--opening-ink-weight), transparent) 53%, transparent 68%) var(--hero-opening-ink-x) 50% / 375% 100%,
+        linear-gradient(108deg, var(--title-ink) 32%, var(--rust) 43%, var(--ember) 49%, #fff3d3 53%, var(--ember) 57%, var(--title-ink) 68%) var(--hero-scroll-ink-x) 50% / 375% 100%;
+      background-clip: text;
+      animation: hero-ink-sweep linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 4px clamp(100px, .95em, 190px);
+    }
+
+    .hero-title [data-title-line]:last-child .hero-title-ink {
+      animation-range: clamp(24px, .26em, 52px) clamp(145px, 1.25em, 245px);
+    }
+
+    .hero-period {
+      --brush-scroll: clamp(94px, .9em, 180px);
+      --brush-travel: var(--brush-ground, clamp(136px, 1.25em, 245px));
+      --brush-drop-scroll: var(--brush-contact-scroll, clamp(230px, 47svh, 540px));
+    }
+
+    /* Keep the glyph in flow while the decorative stroke takes over at its baseline. */
+    .hero-period > span { animation: hero-period-fade linear both; }
+    .hero-period::after {
+      content: "";
+      position: absolute;
+      inset-block-start: .94em;
+      inset-inline-start: calc(50% + .0125em);
+      width: .19em;
+      height: .86em;
+      transform-origin: center top;
+      pointer-events: none;
+      animation: hero-brush linear both, hero-brush-release linear forwards;
+    }
+
+    .hero-period > span,
+    .hero-period::after {
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--brush-scroll);
+    }
+    .hero-period::after {
+      animation-timeline: scroll(root block), scroll(root block);
+      animation-range: 0px var(--brush-drop-scroll), var(--brush-drop-scroll) calc(var(--brush-drop-scroll) + 58px);
+    }
+  }
+}
+
+@keyframes hero-brush-approach {
+  0% { opacity: 0; transform: translate(-24vw, -1.85em) rotate(-43deg) scale(.8); }
+  34%, 100% { opacity: 1; }
+  100% { transform: translate(var(--dot-1-x), var(--first-dot)) rotate(-33deg) scale(.86); }
+}
+
+@keyframes hero-brush-hop-first {
+  0% { transform: translate(var(--dot-1-x), var(--first-dot)) rotate(-33deg) scale(.86); }
+  50% { transform: translate(calc((var(--dot-1-x) + var(--dot-2-x)) / 2), calc(var(--second-dot) - .36em)) rotate(-83deg) scale(.75); }
+  100% { transform: translate(var(--dot-2-x), var(--second-dot)) rotate(-50deg) scale(.86); }
+}
+
+@keyframes hero-brush-hop-second {
+  0% { transform: translate(var(--dot-2-x), var(--second-dot)) rotate(-50deg) scale(.86); }
+  47% { transform: translate(calc((var(--dot-2-x) + var(--dot-3-x)) / 2 + .19em), calc(var(--second-dot) - .13em)) rotate(-38deg) scale(.73); }
+  100% { transform: translate(var(--dot-3-x), var(--third-dot)) rotate(14deg) scale(.81); }
+}
+
+@keyframes hero-brush-rest {
+  from { opacity: 1; transform: translate(var(--dot-3-x), var(--third-dot)) rotate(14deg) scale(.81); }
+  to { opacity: 0; transform: translate(var(--dot-3-x), calc(var(--third-dot) + .04em)) rotate(14deg) scale(.36); }
+}
+
+@keyframes hero-ink-hit {
+  0% { opacity: 0; transform: scale(.9); }
+  18% { opacity: .85; }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+
+@keyframes hero-ink-sweep {
+  from { --hero-scroll-ink-x: 100%; }
+  to { --hero-scroll-ink-x: 0%; }
+}
+
+@keyframes hero-ink-first-hit {
+  from { --hero-opening-ink-x: 100%; --hero-opening-ink-strength: 0; }
+  to { --hero-opening-ink-x: 64%; --hero-opening-ink-strength: .86; }
+}
+
+@keyframes hero-ink-second-hit {
+  0% { --hero-opening-ink-x: 64%; --hero-opening-ink-strength: .86; }
+  53% { --hero-opening-ink-x: 47%; --hero-opening-ink-strength: 1; }
+  100% { --hero-opening-ink-x: 37%; --hero-opening-ink-strength: .54; }
+}
+
+@keyframes hero-ink-third-hit {
+  0% { --hero-opening-ink-x: 79%; --hero-opening-ink-strength: 0; }
+  56% { --hero-opening-ink-x: 49%; --hero-opening-ink-strength: 1; }
+  100% { --hero-opening-ink-x: 38%; --hero-opening-ink-strength: .48; }
+}
+
+@keyframes hero-period-fade {
+  0%, 4% { opacity: 1; }
+  19%, 100% { opacity: 0; }
+}
+
+@keyframes hero-brush {
+  0%, 2% { opacity: 0; transform: translate(-50%, 0) rotate(0deg) scale(.86, .18); }
+  10% { opacity: 1; transform: translate(-49%, .035em) rotate(-3deg) scale(.96, .36); }
+  27% { opacity: .96; transform: translate(-30%, .12em) rotate(-5deg) scale(.79, .93); }
+  62% { opacity: .84; transform: translate(-18%, calc(var(--brush-travel) * .56)) rotate(3deg) scale(.61, .79); }
+  88% { opacity: .89; transform: translate(-39%, calc(var(--brush-travel) * .9)) rotate(2deg) scale(.49, .58); }
+  100% { opacity: .89; transform: translate(-50%, var(--brush-travel)) rotate(0deg) scale(.44, .52); }
+}
+@keyframes hero-brush-release { from { opacity: .89; } to { opacity: 0; } }
 .hero-title-frame { position: relative; width: fit-content; }
 .hero-title-frame::after {
   content: "";
@@ -268,6 +477,9 @@
   /* The standalone intro renders immediately before the portfolio. Hold the hero cue until it closes, including on skip. */
   [data-intro-curtain] + .prototype .scene-playing,
   [data-intro-curtain] + .prototype .scene-playing :is(.hero-burn, .hero-title, .impact-burst i, .artist-copy .eyebrow, .artist-support, .hands-detail),
+  [data-intro-curtain] + .prototype .scene-playing .hero-title-brush,
+  [data-intro-curtain] + .prototype .scene-playing .hero-title [data-title-line],
+  [data-intro-curtain] + .prototype .scene-playing .hero-ink-letter::after,
   [data-intro-curtain] + .prototype .scene-playing .hero-title-frame::after {
     animation-play-state: paused;
   }
@@ -320,7 +532,7 @@
 .stencil-comparison:focus-within { outline: 2px solid var(--text); outline-offset: 4px; }
 @media (max-width: 767px) {
   .prototype .hero-title { font-size: clamp(61px, 17.2vw, 121px); }
-  .prototype .hero-title span:last-child { margin-left: 12vw; }
+  .prototype .hero-title > span:last-child { margin-left: 12vw; }
   .prototype .artist-photo { mask-image: radial-gradient(ellipse at 56% 42%, #000 27%, transparent 85%); }
   .prototype .artist-photo::after { background: linear-gradient(180deg, #0b0b0b 0%, transparent 26%, transparent 47%, #0b0b0b 90%); }
   .prototype .hands-detail { display: block; right: 7vw; top: auto; bottom: 155px; width: clamp(106px, 29vw, 172px); }
@@ -342,6 +554,62 @@
   background: linear-gradient(90deg, transparent 15%, rgb(11 11 11 / .26) 42%, rgb(11 11 11 / .92) 83%),
     linear-gradient(0deg, #0b0b0b 1%, transparent 35%, transparent 75%, #0b0b0b 100%);
 }
+.film-brush { display: none; }
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (animation-timeline: scroll(root block)) {
+    .tattoo-film-section[data-brush-contact] .film-brush {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      animation: film-brush-finish linear both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--brush-contact-scroll) calc(var(--brush-contact-scroll) + 365px);
+    }
+
+    .film-brush-origin { transform-box: view-box; transform: translateX(var(--film-brush-x)); }
+    .film-brush-pass { --pass-start: 0px; --pass-end: 154px; }
+    .film-brush-pass:nth-of-type(2) { --pass-start: 63px; --pass-end: 248px; }
+    .film-brush-pass:nth-of-type(3) { --pass-start: 111px; --pass-end: 300px; }
+
+    /* All passes share the scroll position at which the hero brush touches down. */
+    .film-brush-draw {
+      stroke-dasharray: 1 1;
+      animation: film-brush-draw linear both;
+      animation-timeline: scroll(root block);
+      animation-range: calc(var(--brush-contact-scroll) + var(--pass-start)) calc(var(--brush-contact-scroll) + var(--pass-end));
+    }
+    .film-brush-ink {
+      animation: film-brush-draw linear both, film-brush-ink-fade linear both;
+      animation-timeline: scroll(root block), scroll(root block);
+      animation-range:
+        calc(var(--brush-contact-scroll) + var(--pass-start)) calc(var(--brush-contact-scroll) + var(--pass-end)),
+        calc(var(--brush-contact-scroll) + var(--pass-start)) calc(var(--brush-contact-scroll) + var(--pass-end) + 65px);
+    }
+    .film-brush-contact {
+      animation: film-brush-contact linear both;
+      animation-timeline: scroll(root block);
+      animation-range: var(--brush-contact-scroll) calc(var(--brush-contact-scroll) + 90px);
+    }
+    .film-brush-veil {
+      animation: film-brush-veil linear both;
+      animation-timeline: scroll(root block);
+      animation-range: calc(var(--brush-contact-scroll) + 118px) calc(var(--brush-contact-scroll) + 350px);
+    }
+  }
+}
+@keyframes film-brush-draw {
+  from { stroke-dashoffset: 1; stroke-opacity: 0; }
+  4% { stroke-opacity: 1; }
+  to { stroke-dashoffset: 0; stroke-opacity: 1; }
+}
+@keyframes film-brush-contact { 0%, 100% { opacity: 0; } 24% { opacity: .8; } }
+@keyframes film-brush-ink-fade { 0%, 100% { opacity: 0; } 28% { opacity: .46; } }
+@keyframes film-brush-veil { from { opacity: 1; } to { opacity: 0; } }
+@keyframes film-brush-finish { from { visibility: visible; } to { visibility: hidden; } }
 .film-camera { position: absolute; inset: -66px 0; --parallax-start: -65px; --parallax-end: 65px; }
 .film-shot { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease-out); overflow: hidden; }
 .film-shot.is-active { opacity: 1; }
