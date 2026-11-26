@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { indexable, seoDescription, seoTitle, siteUrl } from "@/content/seo";
 import { site } from "@/content/site";
 import "./globals.css";
+import "./cinematic.css";
 
 const display = localFont({ src: "../../public/fonts/barlow-condensed-bold.woff2", variable: "--font-display", display: "swap" });
 

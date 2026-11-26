@@ -1,0 +1,170 @@
+.overlay,
+.content {
+  --reveal-at: 2.3s;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: #090909;
+  opacity: 1;
+  animation: curtain-lift 620ms var(--ease-out) var(--reveal-at) both;
+}
+
+:global(html):has(.overlay) {
+  overflow: hidden;
+}
+
+.overlay + .content {
+  /* Keep the prerendered hero hidden until the curtain starts lifting. */
+  animation: reveal-content 0s var(--reveal-at) both;
+}
+
+.overlay:focus {
+  outline: none;
+}
+
+.smoke {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 41%, color-mix(in srgb, var(--ember) 8%, transparent), transparent 48%),
+    radial-gradient(ellipse at 60% 57%, color-mix(in srgb, var(--rust) 5%, transparent), transparent 46%);
+  animation: smoke-drift 2.74s ease-in-out both;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 42% auto;
+  align-content: start;
+  justify-items: center;
+}
+
+.needle {
+  width: 1px;
+  margin-bottom: clamp(18px, 4vh, 42px);
+  background: linear-gradient(180deg, var(--rust), var(--ember) 55%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--ember) 25%, transparent);
+  transform-origin: top;
+  pointer-events: none;
+  animation: needle-open 820ms var(--ease-out) both;
+}
+
+.signature {
+  color: var(--text);
+  font: 500 clamp(11px, 1.15vw, 17px) / 1.45 var(--film-utility);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: signature-in 440ms var(--ease-out) 460ms both;
+}
+
+.signature span {
+  margin-inline: .8em;
+  color: var(--ember);
+}
+
+.skip {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--film-line);
+  border-radius: 3px;
+  background: #12100e;
+  color: var(--text);
+  font: 12px/1 var(--film-utility);
+  cursor: pointer;
+}
+
+.skip span {
+  margin-inline-start: 4px;
+  color: var(--ember);
+}
+
+.skip:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skip:hover {
+    border-color: var(--ember);
+  }
+}
+
+@keyframes smoke-drift {
+  from { opacity: 0; transform: translate3d(-5%, 2%, 0) scale(.96); }
+  40% { opacity: 1; }
+  to { opacity: .65; transform: translate3d(6%, -3%, 0) scale(1.12); }
+}
+
+@keyframes needle-open {
+  from { opacity: 0; transform: scaleY(.06); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes signature-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes curtain-lift {
+  from { transform: none; visibility: visible; }
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
+@keyframes curtain-fade {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes reveal-content {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .content {
+    --reveal-at: 800ms;
+  }
+
+  .overlay {
+    /* The site-wide reduced-motion reset disables animations with !important. */
+    animation: curtain-fade 180ms var(--ease-out) var(--reveal-at) both !important;
+  }
+
+  .overlay + .content {
+    animation: reveal-content 0s var(--reveal-at) both !important;
+  }
+
+  .smoke {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  .overlay,
+  .content :global(.scene-replay) {
+    display: none;
+  }
+
+  .overlay + .content {
+    animation: none !important;
+  }
+
+  :global(html):has(.overlay) {
+    overflow: visible;
+  }
+}

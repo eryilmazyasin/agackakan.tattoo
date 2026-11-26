@@ -1,32 +1,39 @@
 import Image from "next/image";
 import { OpeningMotion } from "@/components/OpeningMotion/OpeningMotion";
+import { ImpactBurst } from "@/components/OpeningMotion/ImpactBurst";
+import { StencilComparison } from "@/components/OpeningMotion/StencilComparison";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
 
 export function ArtistHero() {
   const { artist, hands } = site.images;
   return (
-    <section id="acilis" aria-label="Ağaçkakan Tattoo">
+    <section id="acilis" className="film-grain-section" aria-label="Ağaçkakan Tattoo">
+      <div className="film-grain" aria-hidden="true" />
       <OpeningMotion variant="artist">
         <div className="artist-photo" data-parallax="18">
           <Image src={artist.src} alt={artist.alt} fill preload sizes="(max-width: 767px) 100vw, 66vw" style={{ objectPosition: artist.focalPoint }} />
         </div>
-        <SiteHeader />
+        <div className="hero-burn" aria-hidden="true" />
+        <SiteHeader replayScene />
         <div className="artist-scene">
           <div className="artist-copy">
             <p className="eyebrow">Barış Çakmak</p>
-            <h1 className="hero-title"><span data-title-line>Fikrinden</span><span data-title-line>tenine.</span></h1>
+            <div className="hero-title-frame">
+              <ImpactBurst />
+              <h1 className="hero-title"><span data-title-line>Fikrinden</span><span data-title-line>tenine.</span></h1>
+            </div>
             <div data-support className="artist-support">
               <p>Her çizgide bir karar.<br />Sana özel tasarım, elde hayat bulur.</p>
               <div className="hero-actions">
-                <a className="text-link" href={site.appointment} target="_blank" rel="noopener noreferrer">Randevu için yaz</a>
+                <a className="text-link" data-cursor="RANDEVU" data-magnetic href={site.appointment} target="_blank" rel="noopener noreferrer">Randevu için yaz</a>
                 <a className="hero-gallery-link" href="#eserler">Eserleri keşfet <span aria-hidden="true">↓</span></a>
               </div>
             </div>
           </div>
           <figure className="hands-detail" data-detail>
-            <div className="hands-image"><Image src={hands.src} alt={hands.alt} fill sizes="(max-width: 767px) 28vw, 15vw" style={{ objectPosition: hands.focalPoint }} /></div>
-            <figcaption>Tasarımdan uygulamaya.</figcaption>
+            <StencilComparison />
+            <figcaption><span className="hands-image"><Image src={hands.src} alt={hands.alt} fill sizes="32px" style={{ objectPosition: hands.focalPoint }} /></span>Tasarımdan uygulamaya.</figcaption>
           </figure>
         </div>
       </OpeningMotion>

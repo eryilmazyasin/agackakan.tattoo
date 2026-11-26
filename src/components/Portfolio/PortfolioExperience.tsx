@@ -5,8 +5,18 @@ import { useParallax } from "../OpeningMotion/useParallax";
 import { ArtworkViewer } from "./ArtworkViewer";
 import type { PortfolioExperienceProps, SelectedArtwork } from "./PortfolioExperience.types";
 
-export function PortfolioExperience({ children, artworks }: PortfolioExperienceProps) {
+const filters = [
+  ["all", "Tümü"],
+  ["tam-kol", "Tam Kol"],
+  ["ön-kol", "Ön Kol"],
+  ["black-grey", "Black & Grey"],
+  ["realistic", "Realistik"],
+  ["geometric", "Geometric"],
+] as const;
+
+export function PortfolioExperience({ children, featured, artworks }: PortfolioExperienceProps) {
   const root = useRef<HTMLDivElement>(null);
+  const [filter, setFilter] = useState<(typeof filters)[number][0]>("all");
   const [selected, setSelected] = useState<SelectedArtwork | null>(null);
 
   // One brief pause lets the eye follow the full sleeve into its geometric details.
@@ -25,5 +35,23 @@ export function PortfolioExperience({ children, artworks }: PortfolioExperienceP
     if (artwork && sourceElement) setSelected({ artwork, sourceElement, sourceButton: button });
   }
 
-  return <div ref={root} onClickCapture={openArtwork}>{children}{selected && <ArtworkViewer key={selected.artwork.id} {...selected} onClose={() => setSelected(null)} />}</div>;
+  function aimSpotlight(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
+    const card = event.target.closest<HTMLElement>(".featured-artwork .work-image");
+    if (!card) return;
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+    card.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  }
+
+  return (
+    <div ref={root} className="portfolio-experience" data-filter={filter} onClickCapture={openArtwork} onPointerMove={aimSpotlight}>
+      {featured}
+      <div className="gallery-filters" role="group" aria-label="Eser kategorileri">
+        {filters.map(([value, label]) => <button key={value} type="button" aria-pressed={filter === value} aria-controls="works-gallery" onClick={() => setFilter(value)}>{label}</button>)}
+      </div>
+      {children}
+      {selected && <ArtworkViewer key={selected.artwork.id} {...selected} onClose={() => setSelected(null)} />}
+    </div>
+  );
 }
