@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SectionLink } from "@/components/SectionLink";
 import { guides, getGuide, getReadingMinutes } from "@/content/guides";
-import { getGuideArtwork, getGuideMetadata, getGuideStructuredData } from "@/content/guidesSeo";
+import { getGuideImage, getGuideMetadata, getGuideStructuredData } from "@/content/guidesSeo";
 import { site } from "@/content/site";
 import type { GuidePageProps } from "./page.types";
 
@@ -20,13 +20,13 @@ export async function generateMetadata({ params }: GuidePageProps) {
 export default async function GuideArticle({ params }: GuidePageProps) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
-  const artwork = getGuideArtwork(guide);
+  const image = getGuideImage(guide);
   const related = guide.related.map(getGuide).filter((item) => item !== undefined);
   const publicationDate = new Intl.DateTimeFormat("tr-TR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Istanbul" }).format(new Date(guide.publishedAt));
   return <article className="guide-article">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getGuideStructuredData(guide)).replace(/</g, "\\u003c") }} />
-    <nav className="guide-breadcrumb" aria-label="İçerik yolu"><Link href="/">Ana sayfa</Link><span>/</span><Link href="/rehber">Dövme Rehberi</Link><span>/</span><span aria-current="page">{guide.category}</span></nav>
-    <header className="guide-article-heading"><div><p className="eyebrow">{guide.category}</p><h1>{guide.title}</h1><p className="guide-deck">{guide.description}</p><p className="guide-meta">{site.name} · <time dateTime={guide.publishedAt}>{publicationDate}</time> · {getReadingMinutes(guide)} dakika okuma</p></div><figure><Image src={artwork.src} alt={artwork.alt} width={artwork.width} height={artwork.height} sizes="(max-width: 700px) 90vw, 36vw" /><figcaption>Portföyden: {artwork.title}</figcaption></figure></header>
+    <nav className="guide-breadcrumb" aria-label="İçerik yolu"><Link href="/">Ana sayfa</Link><span aria-hidden="true">/</span><Link href="/rehber">Dövme Rehberi</Link><span aria-hidden="true">/</span><span aria-current="page">{guide.title}</span></nav>
+    <header className="guide-article-heading"><div><p className="eyebrow">{guide.category}</p><h1>{guide.title}</h1><p className="guide-deck">{guide.description}</p><p className="guide-meta">{site.name} · <time dateTime={guide.publishedAt}>{publicationDate}</time> · {getReadingMinutes(guide)} dakika okuma</p></div><figure><Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(max-width: 700px) 90vw, 36vw" /><figcaption>{image.caption}</figcaption></figure></header>
     <div className="guide-reading-layout"><aside className="guide-contents"><nav aria-label="Bu yazıda"><p>Bu yazıda</p><ul>{guide.sections.map((section) => <li key={section.id}><SectionLink href={`#${section.id}`}>{section.title}</SectionLink></li>)}<li><SectionLink href="#sorular">Sık sorulanlar</SectionLink></li></ul></nav></aside>
       <div className="guide-prose">{guide.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         {guide.sections.map((section) => <section id={section.id} key={section.id}><h2>{section.title}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}</section>)}

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
 import { getGuide } from "@/content/guides";
-import { getGuideArtwork } from "@/content/guidesSeo";
+import { getGuideImage } from "@/content/guidesSeo";
 import { site } from "@/content/site";
 import type { GuidePageProps } from "./page.types";
 
@@ -14,10 +14,10 @@ export const contentType = "image/png";
 export default async function GuideSharingImage({ params }: GuidePageProps) {
   const guide = getGuide((await params).slug);
   if (!guide) notFound();
-  const artwork = getGuideArtwork(guide);
+  const image = getGuideImage(guide);
   const [font, photo, logo] = await Promise.all([
     readFile(join(process.cwd(), "public/fonts/barlow-condensed-bold.ttf")),
-    readFile(join(process.cwd(), "public", artwork.src)),
+    readFile(join(process.cwd(), "public", image.src)),
     readFile(join(process.cwd(), "public", site.logo)),
   ]);
   // Render the actual article title at landscape card dimensions instead of sharing a portrait crop.
@@ -28,7 +28,7 @@ export default async function GuideSharingImage({ params }: GuidePageProps) {
         <div style={{ display: "flex", fontSize: 76, lineHeight: 1.05 }}>{guide.title}</div>
         <span style={{ color: "#b3b3ad", fontSize: 27 }}>agackakantattoo.com · {guide.category}</span>
       </div>
-      <img src={`data:image/jpeg;base64,${photo.toString("base64")}`} width={470} height={630} style={{ objectFit: "cover", objectPosition: artwork.focalPoint }} alt="" />
+      <img src={`data:image/jpeg;base64,${photo.toString("base64")}`} width={470} height={630} style={{ objectFit: "cover", objectPosition: image.focalPoint }} alt="" />
     </div>,
     { ...size, fonts: [{ name: "Barlow", data: font, weight: 700, style: "normal" }] },
   );

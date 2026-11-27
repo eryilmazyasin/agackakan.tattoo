@@ -11,7 +11,8 @@ export interface Guide {
   seoTitle: string;
   description: string;
   category: string;
-  artworkId: string;
+  artworkId?: string;
+  processImage?: "hands" | "stencil";
   publishedAt: string;
   intro: string[];
   sections: GuideSection[];

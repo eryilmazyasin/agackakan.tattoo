@@ -55,39 +55,39 @@ export function IntroOverlay({ children }: PropsWithChildren) {
 
   return (
     <>
-      {isPlaying && (
-        <div
-          ref={curtain}
-          className={styles.overlay}
-          data-intro-curtain
-          role="dialog"
-          aria-modal="true"
-          aria-label="Sinematik giriş"
-          tabIndex={-1}
-          onAnimationEnd={(event) => {
-            if (event.target === event.currentTarget) setIsPlaying(false);
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") setIsPlaying(false);
-            if (event.key === "Tab") {
-              event.preventDefault();
-              event.currentTarget.querySelector("button")?.focus({ preventScroll: true });
-            }
-          }}
-        >
-          <div className={styles.smoke} aria-hidden="true" />
-          <div className={styles.scene}>
-            <i className={styles.needle} aria-hidden="true" />
-            <div className={styles.identity}>
-              <Image className={styles.logo} src={site.logo} alt={site.name} width={128} height={129} sizes="clamp(78px, 16vmin, 128px)" loading="eager" fetchPriority="high" />
-              <p className={styles.signature}>{site.artist}<span aria-hidden="true">·</span>İstanbul</p>
-            </div>
+      {/* Keep the curtain mounted so dismissing it leaves the server-rendered subtree in place. */}
+      <div
+        ref={curtain}
+        className={isPlaying ? styles.overlay : undefined}
+        data-intro-curtain={isPlaying ? "" : undefined}
+        hidden={!isPlaying}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Sinematik giriş"
+        tabIndex={-1}
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget) setIsPlaying(false);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") setIsPlaying(false);
+          if (event.key === "Tab") {
+            event.preventDefault();
+            event.currentTarget.querySelector("button")?.focus({ preventScroll: true });
+          }
+        }}
+      >
+        <div className={styles.smoke} aria-hidden="true" />
+        <div className={styles.scene}>
+          <i className={styles.needle} aria-hidden="true" />
+          <div className={styles.identity}>
+            <Image className={styles.logo} src={site.logo} alt={site.name} width={128} height={129} sizes="clamp(78px, 16vmin, 128px)" loading="eager" fetchPriority="high" />
+            <p className={styles.signature}>{site.artist}<span aria-hidden="true">·</span>İstanbul</p>
           </div>
-          <button className={styles.skip} type="button" onClick={() => setIsPlaying(false)}>
-            İntroyu Geç <span aria-hidden="true">↗</span>
-          </button>
         </div>
-      )}
+        <button className={styles.skip} type="button" onClick={() => setIsPlaying(false)}>
+          İntroyu Geç <span aria-hidden="true">↗</span>
+        </button>
+      </div>
       <div ref={content} className={`prototype ${styles.content}`}>
         {children}
       </div>

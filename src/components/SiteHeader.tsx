@@ -2,6 +2,7 @@
 
 import { ListIcon, XIcon } from "@phosphor-icons/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { SectionLink } from "@/components/SectionLink";
 import { site } from "@/content/site";
@@ -74,6 +75,7 @@ export function SiteHeader({ localSectionLinks = false }: SiteHeaderProps) {
           >
             <SectionLink href={localSectionLinks ? "#eserler" : "/#eserler"}>Eserler</SectionLink>
             <SectionLink href={localSectionLinks ? "#sanatci" : "/#sanatci"}>Sanatçı</SectionLink>
+            <Link href="/rehber">Dövme Rehberi</Link>
           </nav>
           <a
             className="appointment"

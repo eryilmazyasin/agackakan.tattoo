@@ -33,7 +33,7 @@ Masaüstü ve mobil ekran görüntüleri `output/playwright/` klasöründedir. K
 
 ## SEO ve yayın yapılandırması
 
-Next.js Metadata API ile başlık, açıklama, canonical, Open Graph ve Twitter kartları sunucuda üretilir. `/opengraph-image` stüdyo görsellerinden 1200 × 630 paylaşım kartı oluşturur. Ana sayfanın JSON-LD verisi stüdyo adresini, telefonu, sanatçıyı ve eser görsellerini tanımlar. `/robots.txt` ve `/sitemap.xml` Next.js metadata rotalarıdır; sitemap ana sayfayı, rehber listesini, altı yazıyı ve ilgili eser görsellerini içerir. Tasarım alternatifleri `/a` ve `/b` her ortamda `noindex` kullanır.
+Next.js Metadata API ile başlık, açıklama, canonical, Open Graph ve Twitter kartları sunucuda üretilir. `/opengraph-image` stüdyo görsellerinden 1200 × 630 paylaşım kartı oluşturur. Ana sayfanın JSON-LD verisi stüdyo adresini, telefonu, sanatçıyı ve eser görsellerini tanımlar. `/robots.txt` ve `/sitemap.xml` Next.js metadata rotalarıdır; sitemap ana sayfayı, rehber listesini, sekiz yazıyı ve ilgili eser görsellerini içerir. Tasarım alternatifleri `/a` ve `/b` her ortamda `noindex` kullanır.
 
 Yayın öncesinde `.env.example` dosyasını temel alarak sunucu ortam değişkenlerini ayarlayın:
 
@@ -45,7 +45,7 @@ Değişkenler güncellendiğinde tekrar `npm run build` çalıştırın. Üretim
 
 ## Dövme Rehberi
 
-`/rehber` ayrı bir içerik alanıdır; ana sayfadan footer bağlantısıyla erişilir. Altı özgün yazı `src/content/guides.ts` içinde tutulur. Yazılarda konuya özgü metadata, paylaşım görseli, BlogPosting ve BreadcrumbList JSON-LD, içindekiler ve ilgili yazı bağlantıları bulunur. Yayın tarihleri editoryal tarihtir; derleme sırasında değiştirilmez. Araştırma ve doğrulama notları `output/verification/guide-editorial-notes.md` dosyasındadır.
+`/rehber` ayrı bir içerik alanıdır; ana menüden ve footer bağlantısından erişilir. Minimal dövme modelleri ve fine line yerleşimi dahil sekiz özgün yazı `src/content/guides.ts` içinde tutulur. Yazılarda konuya özgü metadata, paylaşım görseli, BlogPosting ve BreadcrumbList JSON-LD, içindekiler ve ilgili yazı bağlantıları bulunur. Yayın tarihleri editoryal tarihtir; derleme sırasında değiştirilmez. Araştırma ve doğrulama notları `output/verification/guide-editorial-notes.md` dosyasındadır.
 
 ## Alan adı ve sosyal paylaşım
 

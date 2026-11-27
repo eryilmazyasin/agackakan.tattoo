@@ -51,7 +51,10 @@ export const structuredData = {
       "@type": "WebPage", "@id": new URL("/#webpage", siteUrl).href,
       name: seoTitle, url: siteUrl.href, description: seoDescription, inLanguage: "tr-TR",
       isPartOf: { "@id": new URL("/#website", siteUrl).href }, about: { "@id": new URL("/#studio", siteUrl).href },
-      hasPart: { "@id": new URL("/#eserler", siteUrl).href },
+      hasPart: [
+        { "@id": new URL("/#eserler", siteUrl).href },
+        { "@id": new URL("/rehber#collection", siteUrl).href },
+      ],
     },
     {
       "@type": "ImageGallery", "@id": new URL("/#eserler", siteUrl).href,

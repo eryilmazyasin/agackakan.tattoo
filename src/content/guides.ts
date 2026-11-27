@@ -2,6 +2,7 @@ import type { Guide } from "./guides.types";
 
 // Publication dates describe the actual editorial release, not the time a page is built.
 const publishedAt = "2026-10-10T12:00:00+03:00";
+const minimalGuidesPublishedAt = "2026-11-27";
 
 export const guides: Guide[] = [
   {
@@ -37,7 +38,7 @@ export const guides: Guide[] = [
       { question: "Görüşmeye kendi çizimimi götürmem gerekiyor mu?", answer: "Hayır. Bir fikir veya birkaç referansla başlayabilirsin. Hazır çizimin varsa paylaş; ölçüsü ve yerleşimi yine ten üzerinde değerlendirilir." },
       { question: "İlk dövmem mutlaka küçük mü olmalı?", answer: "Böyle bir zorunluluk yok. Sana uygun ölçü; tasarımın ayrıntısı, seçtiğin bölge ve istediğin görünüm birlikte düşünülerek belirlenir." }
     ],
-    related: ["dovme-bolge-ve-boyut-secimi", "kisiye-ozel-dovme-tasarimi"]
+    related: ["dovme-bolge-ve-boyut-secimi", "kisiye-ozel-dovme-tasarimi", "minimal-dovme-modelleri"]
   },
   {
     slug: "kisiye-ozel-dovme-tasarimi", title: "Bir fikri kişiye özel dövmeye çevirmek", seoTitle: "Kişiye Özel Dövme Tasarımı Nasıl Planlanır?",
@@ -72,7 +73,7 @@ export const guides: Guide[] = [
       { question: "Referanslarım farklı tarzlarda olabilir mi?", answer: "Olabilir. Her birinde neyi sevdiğini ayırarak anlat. Tasarımın içinde hangi dilin baskın olacağına birlikte karar vermek gerekir." },
       { question: "Bir dövmeye çok fazla anlam yüklersem hepsi sığar mı?", answer: "Her fikrin ayrı bir figür olması gerekmiyor. Bazı anlamlar küçük ayrıntılarla taşınabilir; bazıları da başka bir iş için saklandığında tasarım daha rahat okunur." }
     ],
-    related: ["tam-kol-dovme-planlama", "dovme-bolge-ve-boyut-secimi"]
+    related: ["tam-kol-dovme-planlama", "dovme-bolge-ve-boyut-secimi", "minimal-dovme-modelleri"]
   },
   {
     slug: "tam-kol-dovme-planlama", title: "Tam kol dövmesine nereden başlanır?", seoTitle: "Tam Kol Dövme: Tasarım ve Seans Planlaması",
@@ -178,7 +179,7 @@ export const guides: Guide[] = [
       { question: "Santimetre ölçüsü vermeden görüşebilir miyim?", answer: "Evet. Bölgeyi ve ne kadar yer kaplamasını istediğini tarif edebilirsin. Net ölçü, tasarımın ayrıntısı ve yerleşim denemesiyle birlikte değerlendirilebilir." },
       { question: "Bir çizim farklı bölgelerde aynen kullanılabilir mi?", answer: "Her zaman değil. Bölgenin şekli ve görünürlüğü değiştiğinde çizimin oranı, yönü veya ayrıntıları da uyarlanabilir." }
     ],
-    related: ["ilk-dovme-oncesi", "tam-kol-dovme-planlama"]
+    related: ["ilk-dovme-oncesi", "tam-kol-dovme-planlama", "fine-line-dovme-ve-yerlesim"]
   },
   {
     slug: "eski-dovme-kapatma", title: "Eski dövmeyi kapatmadan önce konuşulacaklar", seoTitle: "Dövme Kapatma: Cover-Up Öncesi Tasarım Görüşmesi",
@@ -214,6 +215,81 @@ export const guides: Guide[] = [
       { question: "Kapatma için yeni dövme mutlaka daha büyük mü olmalı?", answer: "Daha geniş bir tasarım gerekebilir, fakat tek bir oran veya ölçü kuralı yok. Yeni işin kapsamı mevcut dövme ve seçilen model birlikte incelenerek belirlenir." }
     ],
     related: ["kisiye-ozel-dovme-tasarimi", "siyah-gri-dovme-secimi"]
+  },
+  {
+    slug: "minimal-dovme-modelleri",
+    title: "Minimal dövme modelleri ve tasarım fikirleri",
+    seoTitle: "Minimal Dövme Modelleri ve Küçük Dövme Fikirleri",
+    description: "Küçük semboller, tek çizgi motifler, harfler ve tarihler. Minimal dövme fikrini seç, sadeleştir ve görüşmeye hazır bir taslağa dönüştür.",
+    category: "Minimal dövme",
+    processImage: "hands",
+    publishedAt: minimalGuidesPublishedAt,
+    intro: [
+      "Minimal bir dövmede birkaç çizgi bütünü taşıyabilir. Bir dağın dış hattı, sevdiğin bitkinin tek yaprağı ya da bir el yazısından alınan baş harf bu yüzden başlangıç noktası olabilir.",
+      "Önce çizimde hangi ayrıntının senin için önemli olduğunu seç. Bir yeri hatırlatmak istiyorsan tüm manzara yerine ufuk çizgisini düşünebilirsin. El yazısını saklamak istiyorsan harfin şeklini koruyup çevresindeki süsleri azaltabilirsin."
+    ],
+    sections: [
+      { id: "modeller", title: "Küçük dövme için dört model fikri", paragraphs: [
+        "Bir örneği beğendiğinde seni çeken özelliği belirle. Çizginin kıvrımı, boşluk miktarı veya sembolün yönü, kendi taslağını tarif ederken kullanabileceğin ayrıntılardır."
+      ], bullets: [
+        "Doğa motifi için tek yaprak, dalga, dağ silüeti veya kuşun dış hattını düşün.",
+        "Geometrik bir modelde açık bir çember, birbirine değmeyen iki çizgi ya da küçük bir yıldız kullanabilirsin.",
+        "Yazı dövmesinde tek bir baş harf, kısa bir kelime veya el yazısından seçilmiş bir parça deneyebilirsin.",
+        "Tarih dövmesinde günü, ayı ve yılı hangi sırada görmek istediğini belirle. Romen rakamı düşünüyorsan karşılığını taslakta kontrol et."
+      ] },
+      { id: "sadelestirme", title: "Küçük ölçekte hangi ayrıntılar kalmalı?", paragraphs: [
+        "Taslağı düşündüğün boyutta ekranda veya kâğıtta gör. Bir çiçeğin her damarını çizmeye çalıştığında yaprağın dış hattı geri planda kalıyorsa, damarlardan birini bırakıp diğerlerini çıkarmayı dene. Bir harfin iç boşluğunu ve yanındaki harfle arasını aynı şekilde kontrol et.",
+        "Bir de normal bakış mesafesinden bak. İlk gördüğün şekil aklındaki motifse ölçü ve ayrıntı dengesi hakkında konuşabileceğin bir taslağın var demektir. Açıklıklar seçilmiyorsa biraz daha geniş bir ölçü veya daha açık bir çizim isteyebilirsin."
+      ] },
+      { id: "yazi-ve-tarih", title: "Yazı ve tarih dövmesinde son kontroller", paragraphs: [
+        "Uygulama öncesi noktalama, harf sırası ve tarih biçimini yazılı olarak paylaş. Türkçe karakterleri içeren bir kelimede noktaların ve işaretlerin taslakta görünür olduğuna bak. Başka bir dilde yazı düşünüyorsan anlamını ve yazımını önceden doğrula.",
+        "El yazısı örneği gönderirken mümkünse belgenin düz ve net bir fotoğrafını kullan. Çizimde korunmasını istediğin harfi veya kıvrımı işaretle. Yazının sana mı yoksa karşıdan bakan kişiye mi dönük olacağını yerleşim denemesinde seç."
+      ] },
+      { id: "gorusme", title: "Tasarım görüşmesine ne göndermeli?", paragraphs: [
+        "Bir veya iki referans, yaklaşık ölçü ve dövmeyi düşündüğün bölgenin fotoğrafı yeterli bir başlangıç. Seçiminden emin değilsen iki seçenek tarif et. Örneğin, küçük bir dalgayı bileğin iç tarafına veya ön kolun biraz yukarısına düşündüğünü söyle. Bu sayede aynı motifin iki yerde nasıl görüneceğini konuşabilirsin."
+      ] }
+    ],
+    questions: [
+      { question: "Minimal dövme için tek bir boyut var mı?", answer: "Ölçü, motifin ayrıntısına ve bölgeye göre seçilir. Tek bir açık şekil daha az alanla okunabilirken, birkaç harf ve dar boşluklar daha fazla alan gerektirebilir." },
+      { question: "Küçük dövmenin fiyatı nasıl belirlenir?", answer: "Motif, ölçü, bölge ve tasarım hazırlığı görüşmede birlikte değerlendirilir. Fiyat sorarken referansı ve düşündüğün yeri paylaşman, işin kapsamını netleştirir." }
+    ],
+    related: ["fine-line-dovme-ve-yerlesim", "ilk-dovme-oncesi", "kisiye-ozel-dovme-tasarimi"]
+  },
+  {
+    slug: "fine-line-dovme-ve-yerlesim",
+    title: "Fine line dövme ve yerleşim seçimi",
+    seoTitle: "Fine Line Dövme Nedir? İnce Çizgi ve Yerleşim",
+    description: "Fine line dövmede çizgi aralığını, boyutu ve görünürlüğü birlikte düşün. Bilek, ön kol, üst kol ve köprücük kemiği için yerleşim seçeneklerini karşılaştır.",
+    category: "İnce çizgi",
+    processImage: "stencil",
+    publishedAt: minimalGuidesPublishedAt,
+    intro: [
+      "Fine line, ince çizgilerin öne çıktığı bir dövme yaklaşımıdır. Tek bir dalda da birkaç yaprak ve kıvrım içeren daha büyük bir çizimde de kullanılabilir. İnce görünümü seviyorsan sanatçıya örneğin hangi kısmını beğendiğini söyle. Yaprakların dış çizgisiyle içindeki damarlar farklı çizgi tercihleri gerektirebilir.",
+      "Tasarımın yeri de görünümü değiştirir. Bileğinde kendin baktığında görmek istediğin bir kelimeyle, köprücük kemiğine paralel uzanan bir dal için farklı ölçüler ve yönler denenebilir."
+    ],
+    sections: [
+      { id: "cizgi-araligi", title: "İnce çizgilerin arasında alan bırak", paragraphs: [
+        "Fotoğrafı büyüttüğünde kolayca seçilen iki çizgi, gerçek ölçekte birbirine çok yakın görünebilir. Taslakta iki yaprağın birleştiği yere, küçük halkaların iç boşluğuna ve yazıdaki harf aralıklarına bak. Ayrıntıyı korumak için motifi biraz büyütmek ya da çizgi sayısını azaltmak mümkün.",
+        "Sanatçının portföyünde benzer ölçü ve yoğunlukta işler ara. Mümkünse iyileşmiş örnekleri de görmeyi iste. Böylece çizgileri yalnızca yeni çekilmiş bir yakın plan üzerinden değerlendirmemiş olursun."
+      ] },
+      { id: "bolgeler", title: "Bilek, ön kol, üst kol ve köprücük kemiği", paragraphs: [
+        "Bölgeyi seçerken dövmeyi ne sıklıkla görmek istediğini, kıyafetlerin altında kalıp kalmayacağını ve motifin hangi yöne uzanacağını düşün."
+      ], bullets: [
+        "Bilekte kısa bir sembol veya yazının eklem çizgisine ne kadar yaklaşacağını kolunu doğal pozisyonda tutarak kontrol et.",
+        "Ön kolda uzun bir dal, kelime veya çizgi kompozisyonu için kolun iç ve dış tarafını karşılaştır.",
+        "Üst kolda dövmenin kısa kollu kıyafetin ucuna göre nerede kalacağını aynada gör.",
+        "Köprücük kemiğinde yatay bir motifin kemiğin çizgisini izlediğinde ve hafif açıyla yerleştiğinde nasıl durduğuna bak."
+      ] },
+      { id: "stencil-denemesi", title: "Stencil ile yönü ve boyutu dene", paragraphs: [
+        "Stencil, taslağın uygulama öncesinde ten üzerindeki yerini görmeni sağlar. Aynada önden ve yandan bak. Kolunu kaldırıp indir, bileğini doğal tut ve motifin günlük duruşunda nasıl göründüğünü kontrol et.",
+        "İki ölçü arasında kaldıysan önce en küçük ayrıntıyı karşılaştır. Bir harfin içi veya bir dalın iki çizgisi küçük ölçüde seçilemiyorsa daha büyük taslağa bak ya da o ayrıntıyı sadeleştirmeyi konuş."
+      ] }
+    ],
+    questions: [
+      { question: "Fine line ile minimal dövme aynı şey mi?", answer: "Fine line çizginin inceliğini, minimal ise tasarımın sadeliğini anlatır. Sade bir sembol belirgin bir çizgiyle de yapılabilir. İnce çizgili bir dövme geniş ve ayrıntılı da olabilir." },
+      { question: "Parmak için düşündüğüm tasarımı başka bir yerde deneyebilir miyim?", answer: "Evet. Aynı sembolü örneğin bilekte veya ön kolda farklı ölçülerde dene. Görünürlüğü ve ayrıntılara ayrılabilecek alanı birlikte karşılaştır." }
+    ],
+    related: ["minimal-dovme-modelleri", "dovme-bolge-ve-boyut-secimi", "ilk-dovme-oncesi"]
   }
 ];
 
