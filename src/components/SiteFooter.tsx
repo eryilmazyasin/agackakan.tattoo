@@ -49,14 +49,16 @@ export function SiteFooter({ cinematic = false }: SiteFooterProps) {
           </h2>
           <div className="footer-display-links" data-reveal={cinematic ? "" : undefined}>
             <a className="footer-display-instagram" data-cursor="INSTAGRAM" href={site.appointment} target="_blank" rel="noopener noreferrer" aria-label="Ağaçkakan Tattoo Instagram profilini aç">
-              <svg aria-hidden="true" viewBox="0 0 390 90">
+              <svg aria-hidden="true" viewBox="0 0 456 90" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="footer-instagram-gradient">
-                    <stop stopColor="#d7a38e" />
-                    <stop offset=".52" stopColor="#c488a2" />
-                    <stop offset="1" stopColor="#b58cb8" />
+                    <stop stopColor="#ffcc00" />
+                    <stop offset=".24" stopColor="#fe4a05" />
+                    <stop offset=".5" stopColor="var(--footer-display-accent)" />
+                    <stop offset=".76" stopColor="#fc01d8" />
+                    <stop offset="1" stopColor="#820bff" />
                   </linearGradient>
-                  <text id="footer-instagram-letters" x="2" y="75" textLength="384" lengthAdjust="spacingAndGlyphs">INSTAGRAM</text>
+                  <text id="footer-instagram-letters" x="2" y="75">INSTAGRAM</text>
                 </defs>
                 <use href="#footer-instagram-letters" className="footer-letter-outline" />
                 <use href="#footer-instagram-letters" className="footer-letter-ink" />
@@ -64,14 +66,9 @@ export function SiteFooter({ cinematic = false }: SiteFooterProps) {
               <ArrowUpRightIcon className="footer-display-arrow" weight="bold" aria-hidden="true" />
             </a>
             <a className="footer-display-whatsapp" data-cursor="WHATSAPP" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’tan stüdyoya yaz">
-              <svg aria-hidden="true" viewBox="0 0 460 90">
+              <svg aria-hidden="true" viewBox="0 0 438 90" preserveAspectRatio="none">
                 <defs>
-                  <linearGradient id="footer-whatsapp-gradient">
-                    <stop stopColor="#8bb696" />
-                    <stop offset=".52" stopColor="#83bcb1" />
-                    <stop offset="1" stopColor="#b1c69a" />
-                  </linearGradient>
-                  <text id="footer-whatsapp-letters" x="2" y="75" textLength="454" lengthAdjust="spacingAndGlyphs">WHATSAPP</text>
+                  <text id="footer-whatsapp-letters" x="2" y="75">WHATSAPP</text>
                 </defs>
                 <use href="#footer-whatsapp-letters" className="footer-letter-outline" />
                 <use href="#footer-whatsapp-letters" className="footer-letter-ink" />

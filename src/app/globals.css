@@ -621,19 +621,21 @@ h1, h2 { text-wrap: balance; }
 .footer-display-links { display: grid; justify-items: start; gap: .25em; width: 100%; font-size: clamp(42px, 7vw, 116px); }
 .footer-display-links a { display: inline-flex; align-items: center; max-width: 100%; min-height: 44px; }
 .footer-title-period { color: var(--footer-copper); text-shadow: 0 0 .16em color-mix(in srgb, var(--footer-copper) 40%, transparent); }
-.footer-display-whatsapp { --footer-display-gradient: url(#footer-whatsapp-gradient); --footer-display-width: 5.11em; --footer-display-accent: #83bcb1; }
-.footer-display-instagram { --footer-display-gradient: url(#footer-instagram-gradient); --footer-display-width: 4.33em; --footer-display-accent: #c488a2; }
+.footer-display-whatsapp { --footer-display-width: 5.11em; --footer-display-ratio: 460 / 90; --footer-display-accent: #25d366; }
+.footer-display-instagram { --footer-display-gradient: url(#footer-instagram-gradient); --footer-display-width: 4.33em; --footer-display-ratio: 390 / 90; --footer-display-accent: #fe0657; }
 .footer-display-links svg:first-child {
   display: block;
   width: var(--footer-display-width);
   min-width: 0;
   height: auto;
+  /* Keep the rendered proportions while the viewBox gives the font its natural glyph widths. */
+  aspect-ratio: var(--footer-display-ratio);
   filter: drop-shadow(0 .018em .10em color-mix(in srgb, var(--footer-display-accent) 32%, transparent));
 }
 .footer-display-links use { font: 700 96px var(--font-display), 'Arial Narrow', sans-serif; letter-spacing: .035em; }
-.footer-letter-outline { fill: none; stroke: var(--footer-display-gradient); stroke-width: 1.75; }
+.footer-letter-outline { fill: none; stroke: var(--footer-display-gradient, var(--footer-display-accent)); stroke-width: 1.75; }
 .footer-letter-ink {
-  fill: var(--footer-display-gradient);
+  fill: var(--footer-display-gradient, var(--footer-display-accent));
   /* The slanted ink edge travels inside the letters while their outline stays visible. */
   clip-path: polygon(-12% 0, calc(var(--footer-ink-edge, -12%) + 10%) 0, var(--footer-ink-edge, -12%) 100%, -12% 100%) fill-box;
 }
