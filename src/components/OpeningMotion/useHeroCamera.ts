@@ -44,18 +44,20 @@ export function useHeroCamera(root: RefObject<HTMLElement | null>) {
       frame.style.setProperty("--camera-x", `${x}px`);
       frame.style.setProperty("--camera-y", `${y}px`);
       frame.dataset.cameraActive = "";
-      const scale = Math.min(innerWidth * .82, innerHeight * .85, 540) / card.width;
+      const closeupWidth = Math.min(innerWidth * .82, innerHeight * .85, 540);
+      panel.style.setProperty("--closeup-width", `${closeupWidth}px`);
+      panel.dataset.closeup = "";
+      // Lay out the filtered images at the final size so the zoom never magnifies the small card's raster.
+      const closeup = panel.getBoundingClientRect();
       // The temple curl sits at (47%, 41%) in the photograph's landscape crop.
       const curlX = .47;
       const curlY = .41;
-      const enlargedWidth = card.width * scale;
-      const enlargedHeight = card.height * scale;
+      const { width: enlargedWidth, height: enlargedHeight } = closeup;
       const left = (innerWidth - enlargedWidth) / 2;
       const top = (innerHeight - enlargedHeight) / 2;
       const travelX = left + enlargedWidth * curlX - dotX;
       const travelY = top + enlargedHeight * curlY - dotY;
-      const radius = Math.hypot(card.width * (1 - curlX), card.height * (1 - curlY));
-      panel.dataset.closeup = "";
+      const radius = Math.hypot(enlargedWidth * (1 - curlX), enlargedHeight * (1 - curlY));
       // Alternating the same camera path keeps the aperture registered to the letter on the way out.
       const timing: KeyframeAnimationOptions = { duration: 1510, iterations: 2, direction: "alternate" };
       const easing = "cubic-bezier(.45,0,.22,1)";
@@ -74,10 +76,10 @@ export function useHeroCamera(root: RefObject<HTMLElement | null>) {
       // Draw once during the close-up, then carry the finished mark back into the dot.
       // Scaling about the curl keeps the exposed pixels on the same path as the enlarged dot.
       const imageOrigin = `${curlX * 100}% ${curlY * 100}%`;
-      const startX = dotX - card.left - card.width * curlX;
-      const startY = dotY - card.top - card.height * curlY;
-      const entry = `translate(${startX}px, ${startY}px) scale(${scale * .16})`;
-      const pose = `translate(${startX + travelX}px, ${startY + travelY}px) scale(${scale})`;
+      const startX = dotX - closeup.left - enlargedWidth * curlX;
+      const startY = dotY - closeup.top - enlargedHeight * curlY;
+      const entry = `translate(${startX}px, ${startY}px) scale(.16)`;
+      const pose = `translate(${startX + travelX}px, ${startY + travelY}px) scale(1)`;
       const open = { transformOrigin: imageOrigin, transform: pose, clipPath: `circle(${radius}px at ${imageOrigin})` };
       animations.push(panel.animate([
         { transformOrigin: imageOrigin, transform: entry, clipPath: `circle(0px at ${imageOrigin})`, easing },
@@ -115,8 +117,8 @@ export function useHeroCamera(root: RefObject<HTMLElement | null>) {
           };
         });
         const approach = brush.animate(path, {
-          duration: Math.min(1050, Math.max(760, Math.hypot(dx, dy) * 1.2)),
-          easing: "cubic-bezier(.42,0,.25,1)",
+          duration: Math.min(480, Math.max(320, Math.hypot(dx, dy) * .52)),
+          easing: "cubic-bezier(.2,.55,.35,1)",
           fill: "forwards"
         });
         animations = [approach];

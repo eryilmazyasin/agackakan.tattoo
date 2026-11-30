@@ -546,7 +546,7 @@
   .prototype .hands-detail figcaption { font-size: 8px; }
   .prototype .hands-image { width: 20px; height: 20px; }
   .prototype .artist-support { padding-top: 290px; }
-  .prototype .site-header { gap: 8px; margin-inline: 14px; }
+  .prototype .site-header { --header-gutter: 14px; gap: 8px; }
   .prototype .brand img { width: clamp(44px, 14vw, 68px); }
 }
 @media (max-width: 360px) {
@@ -916,7 +916,7 @@
 }
 
 @media (max-width: 360px) {
-  .prototype .site-header { margin-inline: 10px; gap: 6px; }
+  .prototype .site-header { --header-gutter: 10px; gap: 6px; }
   .prototype .brand img { width: 38px; }
 }
 
@@ -1004,6 +1004,12 @@
   66%, 100% { --skin-radius: 120%; }
 }
 .hands-detail:has([data-closeup]) figcaption { opacity: 0; }
+.hands-detail:has([data-closeup])::before {
+  /* Reserve the resting card's space so the corner figure stays anchored during the close-up. */
+  content: "";
+  display: block;
+  aspect-ratio: 1.55;
+}
 
 /* Both exposures share the crop so the face stays registered across the divider. */
 .stencil-comparison :is(.stencil-photograph img, .stencil-layer img) {
@@ -1011,13 +1017,32 @@
   transform-origin: 50% 49%;
 }
 .stencil-comparison[data-closeup] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--closeup-width);
   border-color: transparent;
 }
 .hands-detail .stencil-comparison[data-closeup]::after { opacity: 0; }
 
 .artist-impact-sparks { display: none; }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  @supports (animation-timeline: view()) {
+  .artist-name .reveal-line:has([data-landed]) {
+    animation: artist-type-impact 280ms var(--ease-out);
+  }
+  .artist-name [data-landed] > .artist-impact-sparks {
+    display: block;
+    position: absolute;
+    width: .57em;
+    height: auto;
+    top: 74%;
+    left: 100%;
+    color: #ffc37d;
+    pointer-events: none;
+    transform-origin: 17.65% 69.23%;
+    animation: artist-spark-burst 350ms ease-out both;
+  }
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 65%) and (view-timeline-name: --artist-name-entry) {
     /* Stagger the cuts as the section enters, independent of the hero's scroll offset. */
     .artist-name {
       view-timeline-name: --artist-name-entry;
@@ -1040,22 +1065,6 @@
 
     .artist-name .reveal-line { overflow: visible; }
     .prototype .artist-name .reveal-line > span { position: relative; }
-    .artist-name .reveal-line:has([data-landed]) {
-      animation: artist-type-impact 280ms var(--ease-out);
-    }
-    .artist-name [data-landed] > .artist-impact-sparks {
-      display: block;
-      position: absolute;
-      width: .57em;
-      height: auto;
-      top: 74%;
-      left: 100%;
-      color: #ffc37d;
-      pointer-events: none;
-      transform-origin: 17.65% 69.23%;
-      animation: artist-spark-burst 350ms ease-out both;
-    }
-
     /* The portrait follows its own viewport entry below the biography on mobile. */
     .prototype .artist-canvas {
       view-timeline-name: --portrait-entry;
@@ -1069,6 +1078,32 @@
       animation-range: entry 0% entry 78%;
     }
     .prototype .artist-canvas:focus-within > img { animation: none; }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry 0% entry 65%) and (view-timeline-name: --artist-name-entry)) {
+    /* Start each effect through the reveal observer when its own element enters view. */
+    .cinematic-ready .artist-name .reveal-line { overflow: visible; }
+    .cinematic-ready .artist-name[data-reveal] .reveal-line > span {
+      position: relative;
+      width: fit-content;
+      transform: none;
+      transition: none;
+      background: linear-gradient(to right, currentColor 48%, transparent 52%) right center / 210% 100% no-repeat;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px currentColor;
+      animation: artist-ink-fill 650ms var(--ease-out) both paused;
+    }
+    .cinematic-ready .artist-name .reveal-line:last-child > span { animation-delay: 160ms; }
+
+    .cinematic-ready .artist-canvas { overflow: clip; }
+    .cinematic-ready .artist-canvas > img {
+      transform-origin: 54% 35%;
+      animation: artist-print-open 800ms var(--ease-out) both paused;
+    }
+    .cinematic-ready .artist-name.is-revealed .reveal-line > span,
+    .cinematic-ready .artist-canvas.is-revealed > img { animation-play-state: running; }
+    .cinematic-ready .artist-canvas:focus-within > img { animation: none; }
   }
 }
 @keyframes artist-ink-fill {

@@ -29,7 +29,7 @@ export function ArtistProcess() {
             <p className="artist-process-copy">Barış Çakmak, uzun yıllardır profesyonel olarak dövme tasarımı ve uygulaması yapıyor. Yıllar içinde edindiği deneyimi, her kişinin hikâyesine ve bedenine özel tasarımlara yansıtıyor. İlk fikirden son çizgiye kadar, her çalışmayı detaylara verdiği özenle şekillendiriyor.</p>
           </div>
           <figure className="artist-composition" data-parallax="20">
-            <div className="artist-canvas">
+            <div className="artist-canvas" data-reveal>
               <Image src={portrait.src} alt={portrait.alt} width={portrait.width} height={portrait.height} sizes="(max-width: 767px) 90vw, 54vw" />
               <ArtistBlueprint />
             </div>

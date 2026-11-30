@@ -1,6 +1,6 @@
 "use client";
 
-import { ListIcon, XIcon } from "@phosphor-icons/react";
+import { InstagramLogoIcon, ListIcon, WhatsappLogoIcon, XIcon } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
@@ -75,6 +75,7 @@ export function SiteHeader({ localSectionLinks = false }: SiteHeaderProps) {
           >
             <SectionLink href={localSectionLinks ? "#eserler" : "/#eserler"}>Eserler</SectionLink>
             <SectionLink href={localSectionLinks ? "#sanatci" : "/#sanatci"}>Sanatçı</SectionLink>
+            <Link href="/hizmetler">Dövme Hizmetleri</Link>
             <Link href="/rehber">Dövme Rehberi</Link>
           </nav>
           <a
@@ -94,6 +95,26 @@ export function SiteHeader({ localSectionLinks = false }: SiteHeaderProps) {
             Randevu al
           </a>
         </div>
+      </div>
+      <div className="header-social-links">
+        <a
+          data-cursor="INSTAGRAM"
+          href={site.appointment}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Ağaçkakan Tattoo Instagram profilini aç (yeni sekme)"
+        >
+          <InstagramLogoIcon size={22} aria-hidden="true" />
+        </a>
+        <a
+          data-cursor="WHATSAPP"
+          href={site.contact.whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp’tan stüdyoya yaz (yeni sekme)"
+        >
+          <WhatsappLogoIcon size={22} aria-hidden="true" />
+        </a>
       </div>
     </header>
   );

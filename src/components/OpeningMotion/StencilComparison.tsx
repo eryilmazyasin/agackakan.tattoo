@@ -7,6 +7,8 @@ import { site } from "@/content/site";
 
 export function StencilComparison() {
   const { artwork } = site.images;
+  // The close-up fills up to 82vw or 540px, then crops up to 1.9× into the artwork.
+  const artworkSizes = "min(156vw, 162vh, 1026px)";
   const comparison = useRef<HTMLDivElement>(null);
   const [signed, setSigned] = useState(false);
   const [position, setPosition] = useState(100);
@@ -53,7 +55,7 @@ export function StencilComparison() {
 
   return (
     <div ref={comparison} data-signed={signed && position < 80 || undefined} className="stencil-comparison" style={{ "--stencil-position": `${position}%` } as CSSProperties}>
-      <div className="stencil-photograph"><Image src={artwork.src} alt={artwork.alt} fill sizes="(max-width: 650px) 81vw, 530px" style={{ objectPosition: artwork.focalPoint }} /></div>
+      <div className="stencil-photograph"><Image src={artwork.src} alt={artwork.alt} fill sizes={artworkSizes} style={{ objectPosition: artwork.focalPoint }} /></div>
       <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
         <defs>
           <filter id="hero-pencil-study" colorInterpolationFilters="sRGB">
@@ -63,7 +65,7 @@ export function StencilComparison() {
           </filter>
         </defs>
       </svg>
-      <div className="stencil-layer"><Image src={artwork.src} alt="Melek dövmesinin fotoğrafından çıkarılan çizgi etüdü" fill sizes="(max-width: 650px) 81vw, 530px" style={{ objectPosition: artwork.focalPoint }} /></div>
+      <div className="stencil-layer"><Image src={artwork.src} alt="Melek dövmesinin fotoğrafından çıkarılan çizgi etüdü" fill sizes={artworkSizes} style={{ objectPosition: artwork.focalPoint }} /></div>
       <Image className="stencil-signature" src={site.logo} alt="" width={42} height={42} />
       <span className="stencil-labels" aria-hidden="true"><span hidden={position === 0}>Eskiz</span><span hidden={position === 100}>Bitmiş</span></span>
       <span className="stencil-needle" data-edge={position === 0 ? "left" : position === 100 ? "right" : undefined} aria-hidden="true">

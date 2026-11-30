@@ -61,7 +61,9 @@ export function SiteFooter({ cinematic = false }: SiteFooterProps) {
                   <text id="footer-instagram-letters" x="2" y="75">INSTAGRAM</text>
                 </defs>
                 <use href="#footer-instagram-letters" className="footer-letter-outline" />
-                <use href="#footer-instagram-letters" className="footer-letter-ink" />
+                <g className="footer-letter-ink">
+                  <use href="#footer-instagram-letters" />
+                </g>
               </svg>
               <ArrowUpRightIcon className="footer-display-arrow" weight="bold" aria-hidden="true" />
             </a>
@@ -71,7 +73,9 @@ export function SiteFooter({ cinematic = false }: SiteFooterProps) {
                   <text id="footer-whatsapp-letters" x="2" y="75">WHATSAPP</text>
                 </defs>
                 <use href="#footer-whatsapp-letters" className="footer-letter-outline" />
-                <use href="#footer-whatsapp-letters" className="footer-letter-ink" />
+                <g className="footer-letter-ink">
+                  <use href="#footer-whatsapp-letters" />
+                </g>
               </svg>
               <ArrowUpRightIcon className="footer-display-arrow" weight="bold" aria-hidden="true" />
             </a>
@@ -100,6 +104,7 @@ export function SiteFooter({ cinematic = false }: SiteFooterProps) {
       </div>
       <div className="guide-footer">
         <Link href="/">{site.name}</Link>
+        <Link href="/hizmetler">Dövme Hizmetleri</Link>
         <Link href="/rehber">Dövme Rehberi</Link>
         <div className="footer-credits">
           <Copyright />

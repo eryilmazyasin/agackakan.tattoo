@@ -33,15 +33,28 @@ Masaüstü ve mobil ekran görüntüleri `output/playwright/` klasöründedir. K
 
 ## SEO ve yayın yapılandırması
 
-Next.js Metadata API ile başlık, açıklama, canonical, Open Graph ve Twitter kartları sunucuda üretilir. `/opengraph-image` stüdyo görsellerinden 1200 × 630 paylaşım kartı oluşturur. Ana sayfanın JSON-LD verisi stüdyo adresini, telefonu, sanatçıyı ve eser görsellerini tanımlar. `/robots.txt` ve `/sitemap.xml` Next.js metadata rotalarıdır; sitemap ana sayfayı, rehber listesini, sekiz yazıyı ve ilgili eser görsellerini içerir. Tasarım alternatifleri `/a` ve `/b` her ortamda `noindex` kullanır.
+Next.js Metadata API ile başlık, açıklama, canonical, Open Graph ve Twitter kartları sunucuda üretilir. `/opengraph-image` stüdyo görsellerinden 1200 × 630 paylaşım kartı oluşturur. Ana sayfanın LocalBusiness JSON-LD verisi stüdyo adresini, telefonu, hizmetleri, sanatçıyı ve eser görsellerini tanımlar. Sitemap ana sayfayı, hizmet sayfalarını, sekiz rehber yazısını, liste sayfalarını ve ilgili eser görsellerini içerir. Tasarım alternatifleri `/a` ve `/b` her ortamda `noindex` kullanır.
 
-Yayın öncesinde `.env.example` dosyasını temel alarak sunucu ortam değişkenlerini ayarlayın:
+### Yayın öncesi
+
+`.env.example` dosyasını temel alarak ortam değişkenlerini ayarlayın.
 
 - `SITE_URL`: varsayılan yayın adresi `https://agackakantattoo.com`. Ortam değişkeni bu değeri değiştirebilir; alt yol, sorgu veya fragment içermemeli. Değişiklik **üretim derlemesinden önce** yapılmalıdır.
 - `SEO_INDEXABLE=false`: test/staging ortamlarını indekslemeye kapatır. Yerel adresler ve Vercel preview ortamları otomatik olarak kapalıdır. Üretimde gerçek `SITE_URL` ile bu değer `true` olmalıdır.
 - `GOOGLE_SITE_VERIFICATION` ve `BING_SITE_VERIFICATION`: isteğe bağlı site sahipliği doğrulama kodları; HTML etiketinin tamamını değil, content değerini kullanın.
 
-Değişkenler güncellendiğinde tekrar `npm run build` çalıştırın. Üretim derlemesi varsayılan olarak `https://agackakantattoo.com` adresini kullanır. Geliştirme sunucusu gerçek canonical adresleriyle çalışsa da indekslemeye kapalı kalır. Yayın sonrasında Search Console ve Bing Webmaster Tools üzerinden siteyi doğrulayın ve `/sitemap.xml` adresini gönderin. Adres/telefon veya eser değişiklikleri `src/content/site.ts` ve `src/content/seo.ts` içinde tutarlı güncellenmelidir. Doğrulanmamış değerlendirme, çalışma saati veya konum koordinatı yapılandırılmış veriye eklenmez.
+Değişkenler güncellendiğinde yeniden `npm run build` çalıştırın. Yerel üretim derlemesinde `/robots.txt` taramaya izin verir, OAI-SearchBot dahil. Geliştirme ve indekslemeye kapalı önizlemelerde tarama engellenir ve sayfalar `noindex` kullanır. Adres, telefon veya eser değişikliklerini `src/content/site.ts` ve `src/content/seo.ts` içinde tutarlı güncelleyin. Yapılandırılmış veriye doğrulanmış işletme bilgileri ekleyin.
+
+### Alan adı alındıktan sonra
+
+1. Ana alan adını ve `www` adresini barındırma hizmetine bağlayın. HTTPS’yi etkinleştirin ve `www` adresinin aynı yolu koruyarak ana alan adına yönlendiğini doğrulayın.
+2. Search Console’da alan adı mülkiyetini açıp Google’ın verdiği DNS kaydıyla sahipliği doğrulayın. Site yayına açıldığında `https://agackakantattoo.com/sitemap.xml` adresini gönderin ve ana sayfa ile bir hizmet sayfasını URL Denetleme ile kontrol edin.
+3. Yayındaki `robots.txt` ve `sitemap.xml` yanıtlarını, canonical adresleri ve LocalBusiness verisini kontrol edin. Barındırma veya CDN tarafında OAI-SearchBot için erişim kuralı varsa canlı erişimi de doğrulayın.
+4. Mobilde ana sayfa ve bir hizmet sayfasında yükleme performansını ölçün.
+
+## Dövme hizmetleri
+
+`/hizmetler` minimal, fine line, renkli ve Old School dahil dövme tarzlarını, kişiye özel tasarımı ve kapatma görüşmesini listeler. Hizmet sayfaları Esenler’deki stüdyonun adresini, WhatsApp bağlantısını ve ilgili rehberi sunar. İçerik `src/content/services.ts` dosyasından güncellenir.
 
 ## Dövme Rehberi
 

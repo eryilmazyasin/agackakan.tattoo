@@ -14,7 +14,8 @@ export function ArtworkThumbnail({ artwork, featured = false }: ArtworkThumbnail
           {/* The crop belongs to the container; Next.js fill images must retain their own 100% width. */}
           <span className="work-image-content">
             {/* Load the visible layer ahead of scrolling so mobile gallery navigation never lands on empty frames. */}
-            <Image loading="eager" className="work-monochrome" src={artwork.src} alt={artwork.alt} fill sizes={imageSizes} style={imageStyle} />
+            {/* Keep the featured frame eager. The browser starts lazy gallery requests before the viewport reaches them. */}
+            <Image loading={featured ? "eager" : "lazy"} className="work-monochrome" src={artwork.src} alt={artwork.alt} fill sizes={imageSizes} style={imageStyle} />
             <Image className="work-color" src={artwork.src} alt="" aria-hidden="true" fill sizes={imageSizes} style={imageStyle} />
           </span>
           <span className="needle-corners" aria-hidden="true"><i /><i /><i /><i /></span>

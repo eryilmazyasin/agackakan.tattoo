@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { services } from "./services";
 import { artworks, site } from "./site";
 
 // A public origin is supplied at build time; local and preview deployments stay out of search results.
@@ -32,10 +33,13 @@ export const structuredData = {
       },
       hasOfferCatalog: {
         "@type": "OfferCatalog", name: "Dövme tasarımı ve uygulaması",
-        itemListElement: [{ "@type": "Offer", itemOffered: {
-          "@type": "Service", name: "Kişiye özel dövme tasarımı ve uygulaması",
-          provider: { "@id": new URL("/#studio", siteUrl).href },
-        } }],
+        itemListElement: services.map(({ slug, name }) => {
+          const url = new URL(`/hizmetler/${slug}`, siteUrl).href;
+          return {
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", "@id": `${url}#service`, name, url, provider: { "@id": new URL("/#studio", siteUrl).href } },
+          };
+        }),
       },
     },
     {
